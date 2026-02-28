@@ -1,6 +1,6 @@
 # Paper A — Full Simulation Audit Report
 
-**Generated:** 2026-02-12 19:16:05  
+**Generated:** 2026-02-28 12:20:36  
 **Script:** `run_full_audit.py`  
 **Monte Carlo shots:** 5,000,000  
 

@@ -20,6 +20,13 @@ qutip_simulation.py    Lindblad master equation simulation of the
 run_full_audit.py      Generates 9 diagnostic figures and a full
                        audit report in Markdown.
 
+manuscript_parity.py   Manuscript–code parity audit. Extracts every displayed
+                       equation block from the LaTeX source and requires each
+                       block to be explicitly covered by an executable check
+                       or marked informational (translated into Python with a
+                       self-consistency sanity check). Optional inline-math
+                       inventory is provided for completeness review.
+
 audit_report.pdf       Output of the 54-check consistency pipeline.
 qutip_report.pdf       Output of the Lindblad simulation.
 
@@ -54,6 +61,12 @@ Lindblad simulation standalone:
 
 Full audit with all figures:
     python run_full_audit.py
+
+Manuscript parity audit:
+    python manuscript_parity.py
+    python manuscript_parity.py --inline-inventory
+    python manuscript_parity.py --write-ledger parity_ledger.json
+    python manuscript_parity.py --inline-inventory --strict-inline
 
 Override parameters:
     python simulation.py --T 50 --nbar 2

@@ -1,0 +1,3361 @@
+{
+  "tex_path": "C:\\Users\\Moses\\Measurement\\arxiv_submission\\Standalone_Papers\\Paper_A_Calorimetry\\Rahnama_Measurement_Calorimetry.tex",
+  "displayed_blocks_count": 32,
+  "inline_segments_count": 502,
+  "actionable_inline_segments_count": 254,
+  "displayed_blocks": [
+    {
+      "id": "block:L196",
+      "env": "equation",
+      "start_line": 196,
+      "end_line": 199,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\frac{I_{\\mathrm{acc}}^{F}}{H(X)} \\geq 1 - \\delta \\quad \\text{for} \\quad f \\leq f_0, \\end{equation}"
+    },
+    {
+      "id": "block:L226",
+      "env": "equation",
+      "start_line": 226,
+      "end_line": 229,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\Sigma = \\beta\\avg{Q_{\\rec}} + \\Delta S_{\\mathrm{sys}} + \\Delta S_{\\mathrm{mem}} - I^{\\mathrm{gain}}_{S:M} \\geq 0, \\end{equation}"
+    },
+    {
+      "id": "block:L246",
+      "env": "equation",
+      "start_line": 246,
+      "end_line": 249,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\beta \\avg{Q_{\\rec}} \\geq (\\ln 2)\\,\\MI - \\Delta S_{\\mathrm{sys}} - \\Delta S_{\\mathrm{mem}}, \\end{equation}"
+    },
+    {
+      "id": "eq:bound",
+      "env": "equation",
+      "start_line": 263,
+      "end_line": 266,
+      "label": "eq:bound",
+      "body_snippet": "\\begin{equation} \\label{eq:bound} \\boxed{\\avg{Q_{\\rec}} \\geq \\kB T \\ln 2 \\cdot \\MI} \\end{equation}"
+    },
+    {
+      "id": "block:L268",
+      "env": "equation",
+      "start_line": 268,
+      "end_line": 273,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\begin{split} \\MI &= H(Y) - H(Y|X) \\\\ &= \\sum_{x,y} p(x)\\,p(y|x)\\,\\log_2\\!\\frac{p(y|x)}{\\sum_{x'}p(x')p(y|x')}. \\end{split} \\end{equation}"
+    },
+    {
+      "id": "block:L321",
+      "env": "equation",
+      "start_line": 321,
+      "end_line": 324,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\avg{Q_{\\rec}} \\geq \\kB T \\ln 2 \\cdot \\MI - \\kB T\\Delta S_{\\mathrm{sys}} - \\kB T\\Delta S_{\\mathrm{mem}} - W, \\end{equation}"
+    },
+    {
+      "id": "block:L506",
+      "env": "equation",
+      "start_line": 506,
+      "end_line": 509,
+      "label": null,
+      "body_snippet": "\\begin{equation} |\\psi_S\\rangle = \\alpha|\\!\\uparrow\\rangle + \\beta|\\!\\downarrow\\rangle, \\quad |\\alpha|^2 + |\\beta|^2 = 1. \\end{equation}"
+    },
+    {
+      "id": "block:L520",
+      "env": "equation",
+      "start_line": 520,
+      "end_line": 525,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\bigl(\\alpha|\\!\\uparrow\\rangle + \\beta|\\!\\downarrow\\rangle\\bigr)|P_0\\rangle \\xrightarrow{U_{SP}} \\alpha|\\!\\uparrow\\rangle|P_\\uparrow\\rangle + \\beta|\\!\\downarrow\\rangle|P_\\downarrow\\rangle. \\end{equation}"
+    },
+    {
+      "id": "block:L534",
+      "env": "align",
+      "start_line": 534,
+      "end_line": 540,
+      "label": null,
+      "body_snippet": "\\begin{align} &\\alpha|\\!\\uparrow\\rangle|P_\\uparrow\\rangle|E_0\\rangle + \\beta|\\!\\downarrow\\rangle|P_\\downarrow\\rangle|E_0\\rangle \\nonumber \\\\ &\\xrightarrow{\\text{spread}} \\alpha|\\!\\uparrow\\rangle|P_\\uparrow\\rangle|E_\\uparrow^{(N)}\\rangle + \\"
+    },
+    {
+      "id": "block:L543",
+      "env": "equation",
+      "start_line": 543,
+      "end_line": 546,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\langle E_\\uparrow^{(N)}|E_\\downarrow^{(N)}\\rangle \\approx e^{-N/N_c} \\to 0 \\quad \\text{for } N > N_c. \\end{equation}"
+    },
+    {
+      "id": "block:L566",
+      "env": "equation",
+      "start_line": 566,
+      "end_line": 571,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\rho_{SP}^{\\mathrm{final}} = |\\alpha|^2 |\\!\\uparrow\\rangle\\langle\\uparrow\\!| \\otimes |P_\\uparrow\\rangle\\langle P_\\uparrow| + |\\beta|^2 |\\!\\downarrow\\rangle\\langle\\downarrow\\!| \\otimes |P_\\downarrow\\rangle\\langle P_\\downarro"
+    },
+    {
+      "id": "block:L574",
+      "env": "equation",
+      "start_line": 574,
+      "end_line": 577,
+      "label": null,
+      "body_snippet": "\\begin{equation} H(Y) = H(|\\alpha|^2) = -|\\alpha|^2 \\log_2|\\alpha|^2 - |\\beta|^2 \\log_2|\\beta|^2. \\end{equation}"
+    },
+    {
+      "id": "block:L601",
+      "env": "equation",
+      "start_line": 601,
+      "end_line": 605,
+      "label": null,
+      "body_snippet": "\\begin{equation} |\\psi_{\\mathrm{PM}}\\rangle = \\tfrac{1}{\\sqrt{2}}\\bigl(|0\\rangle|\\alpha\\rangle + |1\\rangle|{-\\alpha}\\rangle\\bigr), \\end{equation}"
+    },
+    {
+      "id": "eq:DeltaQ",
+      "env": "equation",
+      "start_line": 793,
+      "end_line": 796,
+      "label": "eq:DeltaQ",
+      "body_snippet": "\\begin{equation} \\label{eq:DeltaQ} \\Delta Q \\equiv \\avg{Q}_{\\ON} - \\avg{Q}_{\\OFF}. \\end{equation}"
+    },
+    {
+      "id": "block:L799",
+      "env": "align",
+      "start_line": 799,
+      "end_line": 802,
+      "label": null,
+      "body_snippet": "\\begin{align} Q_{\\ON} &= Q_{\\cm} + Q_{\\rec}, \\\\ Q_{\\OFF} &= Q_{\\cm} + \\delta Q_{\\leak}, \\end{align}"
+    },
+    {
+      "id": "block:L850",
+      "env": "equation",
+      "start_line": 850,
+      "end_line": 853,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\Delta T(t) = \\frac{Q}{C}\\, e^{-(t-t_0)/\\tau_{\\mathrm{th}}} \\,\\Theta(t-t_0), \\end{equation}"
+    },
+    {
+      "id": "block:L857",
+      "env": "align",
+      "start_line": 857,
+      "end_line": 860,
+      "label": null,
+      "body_snippet": "\\begin{align} C &\\approx 10^{-18}~\\text{J/K} \\quad \\text{(AuPd absorber)}, \\\\ G &\\approx 10^{-12}~\\text{W/K} \\quad \\text{(electron-phonon)}, \\end{align}"
+    },
+    {
+      "id": "block:L865",
+      "env": "equation",
+      "start_line": 865,
+      "end_line": 868,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\Delta T \\approx \\frac{Q_{\\rec}}{C} \\approx 0.1~\\mu\\text{K} \\quad (95.7~\\text{nK}). \\end{equation}"
+    },
+    {
+      "id": "block:L877",
+      "env": "equation",
+      "start_line": 877,
+      "end_line": 879,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\hat{Q}_i = \\int w(t-t_i)\\, V_i(t)\\, dt, \\end{equation}"
+    },
+    {
+      "id": "block:L920",
+      "env": "align",
+      "start_line": 920,
+      "end_line": 926,
+      "label": null,
+      "body_snippet": "\\begin{align} \\delta Q_{\\leak} &\\approx \\delta Q_{\\mathrm{cav}} + \\delta Q_{\\mathrm{coupler}} + \\delta Q_{\\mathrm{qp}} + \\delta Q_{\\mathrm{transfer}} \\nonumber \\\\ &\\lesssim 4.1 \\times 10^{-7} + 4.64 \\times 10^{-7} + 10^{-6} + 9.57\\times10^{"
+    },
+    {
+      "id": "block:L954",
+      "env": "equation",
+      "start_line": 954,
+      "end_line": 957,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\kB T \\ln 2 \\approx 9.57 \\times 10^{-26}~\\text{J} \\approx 9.57 \\times 10^{-5}~\\text{zJ}. \\end{equation}"
+    },
+    {
+      "id": "block:L963",
+      "env": "align",
+      "start_line": 963,
+      "end_line": 966,
+      "label": null,
+      "body_snippet": "\\begin{align} \\Delta Q_{\\mathrm{signal}} &\\equiv \\avg{Q_{\\ON} - Q_{\\OFF}}, \\\\ \\Delta Q_{\\mathrm{bound}} &\\equiv \\kB T \\ln 2 \\cdot \\MI. \\end{align}"
+    },
+    {
+      "id": "block:L1006",
+      "env": "equation",
+      "start_line": 1006,
+      "end_line": 1009,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\sigma_Q \\sim \\varepsilon \\approx 3.2 \\times 10^{-22}~\\text{J} \\quad (0.32~\\text{zJ}). \\end{equation}"
+    },
+    {
+      "id": "block:L1021",
+      "env": "equation",
+      "start_line": 1021,
+      "end_line": 1024,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\sigma_{\\Delta Q}^2 = \\sigma_{\\ON}^2 + \\sigma_{\\OFF}^2 - 2\\,\\mathrm{Cov}(Q_{\\ON},Q_{\\OFF}), \\end{equation}"
+    },
+    {
+      "id": "block:L1033",
+      "env": "equation",
+      "start_line": 1033,
+      "end_line": 1035,
+      "label": null,
+      "body_snippet": "\\begin{equation} N \\gtrsim \\left(\\frac{\\mathrm{SNR}\\,\\sigma_{\\Delta Q}}{\\Delta Q}\\right)^2, \\end{equation}"
+    },
+    {
+      "id": "block:L1042",
+      "env": "equation",
+      "start_line": 1042,
+      "end_line": 1045,
+      "label": null,
+      "body_snippet": "\\begin{equation} N_{\\mathrm{SNR}=10} \\sim 2\\left(\\frac{10 \\times 0.32}{4.64 \\times 10^{-3}}\\right)^2 \\approx 9.5 \\times 10^5. \\end{equation}"
+    },
+    {
+      "id": "block:L1122",
+      "env": "equation",
+      "start_line": 1122,
+      "end_line": 1125,
+      "label": null,
+      "body_snippet": "\\begin{equation} V(t) = V_{\\mathrm{DC}} + \\mathcal{R}\\,\\Delta Q \\cdot \\cos(2\\pi f_{\\mathrm{mod}} t) + n(t), \\end{equation}"
+    },
+    {
+      "id": "block:L1139",
+      "env": "equation",
+      "start_line": 1139,
+      "end_line": 1141,
+      "label": null,
+      "body_snippet": "\\begin{equation} P_1 = \\frac{2}{\\pi}\\,\\Delta Q\\, f_{\\mathrm{rep}}, \\end{equation}"
+    },
+    {
+      "id": "block:L1170",
+      "env": "equation",
+      "start_line": 1170,
+      "end_line": 1172,
+      "label": null,
+      "body_snippet": "\\begin{equation} Q_{\\mathrm{cal}} = \\bar{n} \\cdot \\hbar \\omega_r. \\end{equation}"
+    },
+    {
+      "id": "block:L1198",
+      "env": "equation",
+      "start_line": 1198,
+      "end_line": 1201,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\epsilon_{\\mathrm{bal}} = \\frac{\\avg{\\hat{Q}}_{\\ON} - \\avg{\\hat{Q}}_{\\OFF}} {\\avg{\\hat{Q}}_{\\ON}}. \\end{equation}"
+    },
+    {
+      "id": "block:L1229",
+      "env": "equation",
+      "start_line": 1229,
+      "end_line": 1231,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\eta_{\\mathrm{crosstalk}} \\equiv \\frac{Q_{\\OFF,\\mathrm{blocked}}}{Q_{\\ON}}. \\end{equation}"
+    },
+    {
+      "id": "block:L1251",
+      "env": "equation",
+      "start_line": 1251,
+      "end_line": 1254,
+      "label": null,
+      "body_snippet": "\\begin{equation} \\mathcal{F} = |\\langle \\psi_{\\mathrm{initial}} | \\psi_{\\mathrm{recovered}} \\rangle|^2. \\end{equation}"
+    }
+  ],
+  "inline_segments": [
+    {
+      "line": 36,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 37,
+      "expr": "\\MI = I(X;Y)",
+      "actionable": true,
+      "mapping_id": "mi_alias"
+    },
+    {
+      "line": 38,
+      "expr": "X",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 38,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 41,
+      "expr": "\\ON/\\OFF",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 43,
+      "expr": "\\Delta Q \\equiv Q_{\\ON}-Q_{\\OFF}",
+      "actionable": true,
+      "mapping_id": "deltaQ_def"
+    },
+    {
+      "line": 47,
+      "expr": "r \\equiv \\Delta Q - \\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 65,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 80,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 100,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 107,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 108,
+      "expr": "\\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 109,
+      "expr": "\\bar{n}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 109,
+      "expr": "T = 10",
+      "actionable": true,
+      "mapping_id": "default_T_10mK"
+    },
+    {
+      "line": 110,
+      "expr": "p(0)=p(1)=1/2",
+      "actionable": true,
+      "mapping_id": "uniform_prior"
+    },
+    {
+      "line": 111,
+      "expr": "\\Delta Q - \\kB T \\ln 2 \\cdot \\MI > 0",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 113,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 113,
+      "expr": "\\bar{n}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 114,
+      "expr": "\\bar{n} \\sim 1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 114,
+      "expr": "\\Delta Q \\sim h\\nu",
+      "actionable": true,
+      "mapping_id": "deltaQ_hnu"
+    },
+    {
+      "line": 115,
+      "expr": "\\sim 48\\times",
+      "actionable": true,
+      "mapping_id": "ratio_48x"
+    },
+    {
+      "line": 116,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 132,
+      "expr": "S",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 132,
+      "expr": "P",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 133,
+      "expr": "U_{SP}",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 134,
+      "expr": "|P_i\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 141,
+      "expr": "S",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 141,
+      "expr": "P",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 142,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 143,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 148,
+      "expr": "N \\gg 1",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 155,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 156,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 177,
+      "expr": "X",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 177,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 178,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 182,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 182,
+      "expr": "t \\gg \\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 182,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 194,
+      "expr": "I_{\\mathrm{acc}}^{F}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 194,
+      "expr": "X",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 195,
+      "expr": "F",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 200,
+      "expr": "f",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 200,
+      "expr": "\\delta",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 200,
+      "expr": "\\delta \\sim 0.1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 201,
+      "expr": "R \\approx 1/f_0",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 210,
+      "expr": "\\tau > \\tau_c",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 211,
+      "expr": "3\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 222,
+      "expr": "\\mathcal{E}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 222,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 222,
+      "expr": "p(y|x)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 223,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 225,
+      "expr": "\\Sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 230,
+      "expr": "\\Delta S_{\\mathrm{sys}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 231,
+      "expr": "S",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 231,
+      "expr": "\\Delta S_{\\mathrm{mem}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 234,
+      "expr": "I^{\\mathrm{gain}}_{S:M}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 234,
+      "expr": "S",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 235,
+      "expr": "M",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 237,
+      "expr": "\\beta\\avg{Q_{\\rec}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 238,
+      "expr": "\\Delta S_{\\mathrm{mem}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 239,
+      "expr": "\\MI = I(X;Y)",
+      "actionable": true,
+      "mapping_id": "mi_alias"
+    },
+    {
+      "line": 241,
+      "expr": "\\beta\\avg{Q_{\\rec}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 242,
+      "expr": "\\Delta S",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 242,
+      "expr": "I^{\\mathrm{gain}}_{S:M}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 243,
+      "expr": "\\kB",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 244,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 244,
+      "expr": "\\ln 2",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 245,
+      "expr": "1~\\text{bit} = \\ln 2~\\text{nats}",
+      "actionable": true,
+      "mapping_id": "bits_to_nats"
+    },
+    {
+      "line": 250,
+      "expr": "\\beta = 1/(\\kB T)",
+      "actionable": true,
+      "mapping_id": "beta_def"
+    },
+    {
+      "line": 259,
+      "expr": "\\Delta S_{\\mathrm{mem}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 260,
+      "expr": "\\Delta S_{\\mathrm{mem}} \\approx 0",
+      "actionable": true,
+      "mapping_id": "assume_dS_mem_zero"
+    },
+    {
+      "line": 261,
+      "expr": "\\Delta S_{\\mathrm{sys}} \\approx 0",
+      "actionable": true,
+      "mapping_id": "assume_dS_sys_zero"
+    },
+    {
+      "line": 261,
+      "expr": "W \\approx 0",
+      "actionable": true,
+      "mapping_id": "assume_W_zero"
+    },
+    {
+      "line": 275,
+      "expr": "p(X{=}0)=p(X{=}1)=1/2",
+      "actionable": true,
+      "mapping_id": "uniform_prior"
+    },
+    {
+      "line": 275,
+      "expr": "\\MI = 1",
+      "actionable": true,
+      "mapping_id": "mi_one"
+    },
+    {
+      "line": 276,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 278,
+      "expr": "\\Delta T",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 284,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 284,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 286,
+      "expr": "p(x)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 286,
+      "expr": "p(y|x)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 288,
+      "expr": "|\\alpha_\\sigma\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 295,
+      "expr": "|\\epsilon_{\\mathrm{bal}}|<10^{-4}",
+      "actionable": true,
+      "mapping_id": "branch_balance_target"
+    },
+    {
+      "line": 298,
+      "expr": "\\mathcal{F}(100~\\mathrm{ns})>0.99",
+      "actionable": true,
+      "mapping_id": "fidelity_design_target"
+    },
+    {
+      "line": 299,
+      "expr": "\\mathcal{F}>0.9",
+      "actionable": true,
+      "mapping_id": "fidelity_gate_target"
+    },
+    {
+      "line": 301,
+      "expr": "x",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 301,
+      "expr": "p(y|x)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 302,
+      "expr": "x",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 304,
+      "expr": "\\chi^2",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 305,
+      "expr": "p>0.01",
+      "actionable": true,
+      "mapping_id": "pvalue_threshold"
+    },
+    {
+      "line": 306,
+      "expr": "x",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 311,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 311,
+      "expr": "2\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 316,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 318,
+      "expr": "\\Delta S_{\\mathrm{sys}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 319,
+      "expr": "\\Delta S_{\\mathrm{mem}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 319,
+      "expr": "W",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 325,
+      "expr": "W \\geq 0",
+      "actionable": true,
+      "mapping_id": "work_nonnegative"
+    },
+    {
+      "line": 327,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 331,
+      "expr": "I^{\\mathrm{gain}}_{S:M} \\geq \\MI",
+      "actionable": true,
+      "mapping_id": "gain_ge_mi"
+    },
+    {
+      "line": 342,
+      "expr": "\\Delta S_{\\mathrm{mem}} \\approx 0",
+      "actionable": true,
+      "mapping_id": "assume_dS_mem_zero"
+    },
+    {
+      "line": 345,
+      "expr": "\\beta\\avg{Q_{\\rec}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 363,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 372,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 373,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 383,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 389,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 418,
+      "expr": "\\MI < 1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 419,
+      "expr": "\\MI = 0",
+      "actionable": true,
+      "mapping_id": "mi_zero"
+    },
+    {
+      "line": 462,
+      "expr": "W",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 470,
+      "expr": "N \\gg 1",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 471,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 484,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 510,
+      "expr": "P",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 511,
+      "expr": "|P_0\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 512,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 512,
+      "expr": "E",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 513,
+      "expr": "\\rho_E^{\\mathrm{th}} \\propto e^{-H_E/(\\kB T)}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 514,
+      "expr": "|E_0\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 541,
+      "expr": "|E_\\sigma^{(N)}\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 541,
+      "expr": "N \\gg 1",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 542,
+      "expr": "\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 552,
+      "expr": "N",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 554,
+      "expr": "Q \\geq \\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 578,
+      "expr": "|\\alpha|^2 = |\\beta|^2 = 1/2",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 578,
+      "expr": "H(Y) = 1",
+      "actionable": true,
+      "mapping_id": "HY_one"
+    },
+    {
+      "line": 580,
+      "expr": "\\MI = I(X;Y)",
+      "actionable": true,
+      "mapping_id": "mi_alias"
+    },
+    {
+      "line": 580,
+      "expr": "X",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 583,
+      "expr": "Q \\geq \\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 585,
+      "expr": "I^{\\mathrm{gain}}_{S:M} \\geq \\MI",
+      "actionable": true,
+      "mapping_id": "gain_ge_mi"
+    },
+    {
+      "line": 587,
+      "expr": "\\langle E_\\uparrow^{(N)}|E_\\downarrow^{(N)}\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 589,
+      "expr": "Q \\geq \\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 598,
+      "expr": "T_1 = T_2 = 50~\\mu",
+      "actionable": true,
+      "mapping_id": "qutip_T1T2_50us"
+    },
+    {
+      "line": 599,
+      "expr": "\\chi/2\\pi = 2",
+      "actionable": true,
+      "mapping_id": "chi_2mhz"
+    },
+    {
+      "line": 600,
+      "expr": "\\omega_r/2\\pi = 7",
+      "actionable": true,
+      "mapping_id": "nu_r_7ghz"
+    },
+    {
+      "line": 606,
+      "expr": "|\\alpha|^2 = \\bar{n} = 1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 611,
+      "expr": "\\kappa_{\\ON}/2\\pi = 5",
+      "actionable": true,
+      "mapping_id": "kappa_on_5mhz"
+    },
+    {
+      "line": 613,
+      "expr": "\\mathcal{Q}_{\\mathrm{storage}} = 5 \\times 10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_5e7"
+    },
+    {
+      "line": 614,
+      "expr": "\\kappa_{\\OFF}/2\\pi \\approx 140",
+      "actionable": true,
+      "mapping_id": "kappa_off_140hz"
+    },
+    {
+      "line": 615,
+      "expr": "\\tau_d",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 619,
+      "expr": "\\bar{n} = 1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 620,
+      "expr": "\\sim 0.5~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 621,
+      "expr": "Q_{\\mathrm{bath}} = \\hbar\\omega_r \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 622,
+      "expr": "h\\nu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 622,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 623,
+      "expr": "\\sim 48",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 624,
+      "expr": "|\\psi_{\\mathrm{PM}}\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 625,
+      "expr": "t=0",
+      "actionable": true,
+      "mapping_id": "bare_t0"
+    },
+    {
+      "line": 625,
+      "expr": "\\bar{n}=1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 625,
+      "expr": "S_q(t{=}0)\\approx 0.99",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 626,
+      "expr": "\\sim 1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 628,
+      "expr": "|\\rho_{01}|",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 630,
+      "expr": "Q \\geq \\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 636,
+      "expr": "\\kappa_{\\ON}/2\\pi=5",
+      "actionable": true,
+      "mapping_id": "kappa_on_5mhz"
+    },
+    {
+      "line": 637,
+      "expr": "Q_{\\mathrm{bath}} = \\hbar\\omega_r(\\bar{n}_0-\\bar{n}(t))",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 638,
+      "expr": "h\\nu \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 639,
+      "expr": "\\kB T \\ln 2 \\approx 9.57 \\times 10^{-5}",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 640,
+      "expr": "\\sim 1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 642,
+      "expr": "|\\rho_{01}|",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 643,
+      "expr": "C_{\\mathrm{rel}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 644,
+      "expr": "\\bar{n}=1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 644,
+      "expr": "\\chi/2\\pi=2",
+      "actionable": true,
+      "mapping_id": "chi_2mhz"
+    },
+    {
+      "line": 644,
+      "expr": "T=10",
+      "actionable": true,
+      "mapping_id": "default_T_10mK"
+    },
+    {
+      "line": 644,
+      "expr": "T_1=T_2=50~\\mu",
+      "actionable": true,
+      "mapping_id": "qutip_T1T2_50us"
+    },
+    {
+      "line": 648,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 649,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 650,
+      "expr": "\\tau_d",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 657,
+      "expr": "\\tau_d < 100",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 658,
+      "expr": "\\approx 78\\times",
+      "actionable": true,
+      "mapping_id": "tau_c_margin_78x"
+    },
+    {
+      "line": 659,
+      "expr": "\\tau_c \\approx 8~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_c_8us"
+    },
+    {
+      "line": 660,
+      "expr": "T_2",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 662,
+      "expr": "\\tau_c \\sim 10",
+      "actionable": true,
+      "mapping_id": "tau_c_order_10us"
+    },
+    {
+      "line": 662,
+      "expr": "50~\\mu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 666,
+      "expr": "\\tau_d",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 667,
+      "expr": "\\tau_d \\lesssim 1~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 668,
+      "expr": "\\tau_c \\approx 8~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_c_8us"
+    },
+    {
+      "line": 668,
+      "expr": "\\approx 78\\times",
+      "actionable": true,
+      "mapping_id": "tau_c_margin_78x"
+    },
+    {
+      "line": 670,
+      "expr": "\\mathcal{Q} = 5 \\times 10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_5e7"
+    },
+    {
+      "line": 670,
+      "expr": "T_1 = T_2 = 50~\\mu",
+      "actionable": true,
+      "mapping_id": "qutip_T1T2_50us"
+    },
+    {
+      "line": 675,
+      "expr": "N = 10",
+      "actionable": true,
+      "mapping_id": "fock_trunc_N10"
+    },
+    {
+      "line": 680,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 693,
+      "expr": "\\omega_q/2\\pi \\sim 5",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 698,
+      "expr": "T \\approx 10",
+      "actionable": true,
+      "mapping_id": "default_T_10mK"
+    },
+    {
+      "line": 714,
+      "expr": "x \\in \\{0, 1, \\ldots\\}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 714,
+      "expr": "p(x)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 715,
+      "expr": "|\\psi_x\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 716,
+      "expr": "|\\psi_0\\rangle = |0\\rangle",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 716,
+      "expr": "|\\psi_1\\rangle = |+\\rangle",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 716,
+      "expr": "x",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 717,
+      "expr": "X",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 717,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 730,
+      "expr": "\\geq 40",
+      "actionable": true,
+      "mapping_id": "coupler_isolation_ge_40db"
+    },
+    {
+      "line": 732,
+      "expr": "\\ll \\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 744,
+      "expr": "N \\gg 1",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 753,
+      "expr": "N \\gg 1",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 754,
+      "expr": "Q_{\\ON} = Q_{\\cm} + Q_{\\rec}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 762,
+      "expr": "\\tau_{\\mathrm{route}} \\ll \\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 762,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 768,
+      "expr": "\\mathcal{Q}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 769,
+      "expr": "\\mathcal{Q} \\sim 5\\times10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_5e7"
+    },
+    {
+      "line": 769,
+      "expr": "\\mathcal{Q}>10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_gt_1e7"
+    },
+    {
+      "line": 771,
+      "expr": "\\delta Q_{\\mathrm{transfer}} < 0.1 \\cdot \\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 772,
+      "expr": "< 9.57\\times10^{-6}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 773,
+      "expr": "E_\\gamma \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 775,
+      "expr": "> 99.8\\%",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 781,
+      "expr": "T_2 \\gtrsim 50~\\mu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 781,
+      "expr": "< 100",
+      "actionable": true,
+      "mapping_id": "bare_lt_100"
+    },
+    {
+      "line": 784,
+      "expr": "\\mathcal{F} > 0.9",
+      "actionable": true,
+      "mapping_id": "fidelity_gate_target"
+    },
+    {
+      "line": 786,
+      "expr": "Q_{\\OFF} = Q_{\\cm} + \\delta Q_{\\leak}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 787,
+      "expr": "\\delta Q_{\\leak} \\ll Q_{\\rec}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 803,
+      "expr": "Q_{\\cm}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 805,
+      "expr": "\\delta Q_{\\leak}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 810,
+      "expr": "50~\\Omega",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 835,
+      "expr": "f_{\\mathrm{rep}} \\ll 1/\\tau_{\\mathrm{th}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 837,
+      "expr": "f_{\\mathrm{rep}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 846,
+      "expr": "C",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 847,
+      "expr": "G",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 848,
+      "expr": "\\tau_{\\mathrm{th}} = C/G",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 848,
+      "expr": "Q",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 848,
+      "expr": "t_0",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 854,
+      "expr": "h(t) = (1/C)\\, e^{-t/\\tau_{\\mathrm{th}}}\\Theta(t)",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 861,
+      "expr": "\\tau_{\\mathrm{th}} \\approx 1~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 862,
+      "expr": "\\tau_{\\mathrm{th}} \\sim 30~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_th_30us"
+    },
+    {
+      "line": 864,
+      "expr": "Q_{\\rec} \\approx 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 871,
+      "expr": "f_{\\mathrm{mod}} \\ll 1/(2\\pi \\tau_{\\mathrm{th}})",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 880,
+      "expr": "w(t)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 881,
+      "expr": "V_i(t)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 881,
+      "expr": "i",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 889,
+      "expr": "\\delta Q_{\\leak}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 892,
+      "expr": "Q",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 893,
+      "expr": "E_\\gamma \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 894,
+      "expr": "\\mathcal{Q} = 5 \\times 10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_5e7"
+    },
+    {
+      "line": 895,
+      "expr": "\\tau_{\\mathrm{cav}} = \\mathcal{Q}/\\omega \\approx 1.1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 896,
+      "expr": "\\sim 10^{-4}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 897,
+      "expr": "\\delta Q_{\\mathrm{cav}} \\approx 4.1 \\times 10^{-7}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 898,
+      "expr": "\\ll 9.57\\times10^{-5}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 901,
+      "expr": "\\geq 40",
+      "actionable": true,
+      "mapping_id": "coupler_isolation_ge_40db"
+    },
+    {
+      "line": 901,
+      "expr": "10^{-4}",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 904,
+      "expr": "\\delta Q_{\\mathrm{coupler}} \\approx 4.64 \\times 10^{-7}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 908,
+      "expr": "\\delta Q_{\\mathrm{transfer}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 909,
+      "expr": "\\delta Q_{\\mathrm{transfer}} < 0.1 \\cdot \\kB T \\ln 2 \\approx 9.57\\times10^{-6}",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 910,
+      "expr": "> 99.8\\%",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 914,
+      "expr": "\\sim 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 916,
+      "expr": "\\delta Q_{\\mathrm{qp}} < 10^{-6}",
+      "actionable": true,
+      "mapping_id": "deltaQ_qp_lt_1e_6_zj"
+    },
+    {
+      "line": 927,
+      "expr": "\\delta Q_{\\leak} < 0.15 \\cdot \\Delta Q_{\\mathrm{target}}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 928,
+      "expr": "\\Delta Q_{\\mathrm{target}} \\approx 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 929,
+      "expr": "\\mathcal{Q} \\sim 5\\times10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_5e7"
+    },
+    {
+      "line": 930,
+      "expr": "\\mathcal{Q}>10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_gt_1e7"
+    },
+    {
+      "line": 930,
+      "expr": "\\geq 40",
+      "actionable": true,
+      "mapping_id": "coupler_isolation_ge_40db"
+    },
+    {
+      "line": 931,
+      "expr": "\\sim 100",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 933,
+      "expr": "10\\times",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 939,
+      "expr": "(1-\\mathcal{F})\\,Q_{\\mathrm{pointer}} \\ll \\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 940,
+      "expr": "Q_{\\mathrm{pointer}} \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 941,
+      "expr": "\\mathcal{F} \\gtrsim 0.98",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 941,
+      "expr": "\\bar{n} = 10",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 942,
+      "expr": "Q_{\\mathrm{pointer}} \\approx 4.64 \\times 10^{-2}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 943,
+      "expr": "\\mathcal{F} \\gtrsim 0.998",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 944,
+      "expr": "\\mathcal{F} < 1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 944,
+      "expr": "\\mathcal{O}(1-\\mathcal{F})",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 953,
+      "expr": "T = 10",
+      "actionable": true,
+      "mapping_id": "default_T_10mK"
+    },
+    {
+      "line": 959,
+      "expr": "h\\nu \\approx 4.64 \\times 10^{-24}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 959,
+      "expr": "\\approx 48.5 \\times \\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 961,
+      "expr": "h\\nu \\gg \\kB T",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 967,
+      "expr": "\\bar{n}\\sim 1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 968,
+      "expr": "\\Delta Q_{\\mathrm{signal}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 969,
+      "expr": "\\sim \\bar{n}h\\nu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 970,
+      "expr": "\\Delta Q_{\\mathrm{bound}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 971,
+      "expr": "r=\\Delta Q_{\\mathrm{signal}}-\\Delta Q_{\\mathrm{bound}}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 972,
+      "expr": "r",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 973,
+      "expr": "r",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 976,
+      "expr": "r",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 984,
+      "expr": "\\Delta Q_{\\mathrm{signal}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 995,
+      "expr": "\\sim 30~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 995,
+      "expr": "\\sim 60",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 995,
+      "expr": "/\\sqrt{\\text{Hz}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 996,
+      "expr": "\\varepsilon \\approx 0.32",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1004,
+      "expr": "\\tau_{\\mathrm{th}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1011,
+      "expr": "with a shorter integration window",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1012,
+      "expr": "\\sigma_Q \\approx 0.6",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1012,
+      "expr": "\\sigma_Q = 0.32",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1014,
+      "expr": "\\sigma_Q = 0.6",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1019,
+      "expr": "\\Delta Q_i = Q_{\\ON,i} - Q_{\\OFF,i}",
+      "actionable": true,
+      "mapping_id": "deltaQi_def"
+    },
+    {
+      "line": 1025,
+      "expr": "\\sigma_{\\Delta Q}^2 = 2\\sigma_Q^2",
+      "actionable": true,
+      "mapping_id": "var_deltaQ"
+    },
+    {
+      "line": 1028,
+      "expr": "\\sigma_{\\Delta Q}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1030,
+      "expr": "N",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1031,
+      "expr": "\\sigma_{\\bar{\\Delta Q}} = \\sigma_{\\Delta Q}/\\sqrt{N}",
+      "actionable": true,
+      "mapping_id": "stderr_def"
+    },
+    {
+      "line": 1032,
+      "expr": "\\mathrm{SNR} \\equiv \\avg{\\Delta Q} / \\sigma_{\\bar{\\Delta Q}}",
+      "actionable": true,
+      "mapping_id": "snr_def"
+    },
+    {
+      "line": 1036,
+      "expr": "N \\gtrsim 2\\left(\\frac{\\mathrm{SNR}\\,\\sigma_Q}{\\Delta Q}\\right)^2",
+      "actionable": true,
+      "mapping_id": "shotcount_general"
+    },
+    {
+      "line": 1037,
+      "expr": "\\sigma_{\\Delta Q}=\\sqrt{2}\\sigma_Q",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1039,
+      "expr": "\\Delta Q \\sim h\\nu \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "deltaQ_hnu"
+    },
+    {
+      "line": 1040,
+      "expr": "\\sim 48\\times",
+      "actionable": true,
+      "mapping_id": "ratio_48x"
+    },
+    {
+      "line": 1041,
+      "expr": "T = 10",
+      "actionable": true,
+      "mapping_id": "default_T_10mK"
+    },
+    {
+      "line": 1041,
+      "expr": "\\sigma_Q \\approx 0.32",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1048,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1048,
+      "expr": "\\sim 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1049,
+      "expr": "N \\sim 2.24 \\times 10^{9}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1049,
+      "expr": "\\sigma_Q=0.32",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1049,
+      "expr": "=10",
+      "actionable": true,
+      "mapping_id": "bare_eq_10"
+    },
+    {
+      "line": 1050,
+      "expr": "N \\sim 7.86 \\times 10^{9}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1050,
+      "expr": "\\sigma_Q=0.6",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1054,
+      "expr": "\\tau_{\\mathrm{th}} \\sim 1~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_th_1us"
+    },
+    {
+      "line": 1055,
+      "expr": "\\sim 10^5",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1056,
+      "expr": "\\Delta Q \\sim h\\nu",
+      "actionable": true,
+      "mapping_id": "deltaQ_hnu"
+    },
+    {
+      "line": 1057,
+      "expr": "N_{\\mathrm{SNR}=10}\\sim 9.5\\times10^{5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1057,
+      "expr": "\\sim 10",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1058,
+      "expr": "\\Delta Q \\sim 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1059,
+      "expr": "\\sim 1.5",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1059,
+      "expr": "6",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1059,
+      "expr": "\\sim 5",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1060,
+      "expr": "\\sigma_Q=0.32",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1060,
+      "expr": "\\sim 22",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1060,
+      "expr": "\\sigma_Q=0.6",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1060,
+      "expr": "=10",
+      "actionable": true,
+      "mapping_id": "bare_eq_10"
+    },
+    {
+      "line": 1063,
+      "expr": "f_{\\mathrm{mod}} \\sim 0.5",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1072,
+      "expr": "= 10",
+      "actionable": true,
+      "mapping_id": "bare_eq_10"
+    },
+    {
+      "line": 1073,
+      "expr": "\\sigma_Q = 0.6",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1073,
+      "expr": "t_{\\mathrm{int}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1074,
+      "expr": "10^5",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1074,
+      "expr": "\\tau \\lesssim 1~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1075,
+      "expr": "\\tau \\sim 30~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1075,
+      "expr": "\\sim 100\\times",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1079,
+      "expr": "T",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1079,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1079,
+      "expr": "N_{\\mathrm{pairs}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1080,
+      "expr": "t_{\\mathrm{int}}^{*}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1082,
+      "expr": "9.57 \\times 10^{-5}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1082,
+      "expr": "7.86 \\times 10^9",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1082,
+      "expr": "^{*}",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1083,
+      "expr": "4.79 \\times 10^{-4}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1083,
+      "expr": "3.14 \\times 10^8",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1083,
+      "expr": "^{*}",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1084,
+      "expr": "9.57 \\times 10^{-4}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1084,
+      "expr": "7.86 \\times 10^7",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1084,
+      "expr": "^{*}",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1092,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1092,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1098,
+      "expr": "\\sigma_Q = 0.6",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1098,
+      "expr": "= 10",
+      "actionable": true,
+      "mapping_id": "bare_eq_10"
+    },
+    {
+      "line": 1098,
+      "expr": "10^5",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1099,
+      "expr": "N",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1101,
+      "expr": "\\sim 22",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1101,
+      "expr": "\\tau_{\\mathrm{th}} \\lesssim 1~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1102,
+      "expr": "\\sim 52",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1103,
+      "expr": "s detectors, multiply times by",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1114,
+      "expr": "f_{\\mathrm{mod}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1114,
+      "expr": "1/f",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1114,
+      "expr": "\\sim 10",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1115,
+      "expr": "1/(2\\pi\\tau_{\\mathrm{th}})",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1116,
+      "expr": "\\tau_{\\mathrm{th}} \\sim 1~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_th_1us"
+    },
+    {
+      "line": 1116,
+      "expr": "\\sim 160",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1117,
+      "expr": "f_{\\mathrm{mod}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1118,
+      "expr": "\\tau_{\\mathrm{th}} \\sim 30~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_th_30us"
+    },
+    {
+      "line": 1118,
+      "expr": "\\sim 5.3",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1119,
+      "expr": "f_{\\mathrm{mod}} \\lesssim 1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1126,
+      "expr": "\\mathcal{R}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1126,
+      "expr": "V_{\\mathrm{DC}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1128,
+      "expr": "\\mathcal{R}\\,\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1130,
+      "expr": "V_{\\mathrm{DC}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1137,
+      "expr": "f_{\\mathrm{rep}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1142,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1148,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1151,
+      "expr": "< 5~\\mu",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1159,
+      "expr": "< 0.1 \\cdot \\Delta Q_{\\mathrm{target}}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1159,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1160,
+      "expr": "2\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1161,
+      "expr": "\\pm 1~\\mu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1169,
+      "expr": "\\bar{n}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1173,
+      "expr": "\\omega_r/2\\pi = 7",
+      "actionable": true,
+      "mapping_id": "nu_r_7ghz"
+    },
+    {
+      "line": 1173,
+      "expr": "\\bar{n} = 1",
+      "actionable": true,
+      "mapping_id": "nbar_one"
+    },
+    {
+      "line": 1174,
+      "expr": "Q_{\\mathrm{cal}} = 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1180,
+      "expr": "Q_{\\mathrm{heater}} = \\int I^2(t) R\\, dt",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1181,
+      "expr": "\\tau_{\\mathrm{th}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1181,
+      "expr": "h(t)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1182,
+      "expr": "f_{\\mathrm{rep}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1187,
+      "expr": "\\bar{n}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1188,
+      "expr": "Q_{\\mathrm{meas}} = a \\cdot \\bar{n} + b",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1189,
+      "expr": "\\Delta Q_{\\mathrm{target}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1189,
+      "expr": "\\sim 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1190,
+      "expr": "0.1",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1203,
+      "expr": "\\delta Q_{\\cm} \\approx \\epsilon_{\\mathrm{bal}}\\, Q_{\\cm}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1205,
+      "expr": "\\epsilon_{\\mathrm{bal}} < 10^{-4}",
+      "actionable": true,
+      "mapping_id": "branch_balance_target"
+    },
+    {
+      "line": 1207,
+      "expr": "\\geq 80",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1208,
+      "expr": "\\geq 40",
+      "actionable": true,
+      "mapping_id": "coupler_isolation_ge_40db"
+    },
+    {
+      "line": 1209,
+      "expr": "\\epsilon_{\\mathrm{bal}} < 10^{-4}",
+      "actionable": true,
+      "mapping_id": "branch_balance_target"
+    },
+    {
+      "line": 1212,
+      "expr": "< 0.01",
+      "actionable": true,
+      "mapping_id": "bare_lt_0p01"
+    },
+    {
+      "line": 1213,
+      "expr": "\\sim 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1213,
+      "expr": "< 0.5^\\circ",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1214,
+      "expr": "< 0.1",
+      "actionable": true,
+      "mapping_id": "bare_lt_0p1"
+    },
+    {
+      "line": 1214,
+      "expr": "< 0.3",
+      "actionable": true,
+      "mapping_id": "bare_lt_0p3"
+    },
+    {
+      "line": 1215,
+      "expr": "\\epsilon_{\\mathrm{bal}} \\lesssim 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1218,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1221,
+      "expr": "|\\delta Q_{\\cm}| < 0.1 \\cdot \\Delta Q_{\\mathrm{target}}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1222,
+      "expr": "\\epsilon_{\\mathrm{bal}} < 10^{-4}",
+      "actionable": true,
+      "mapping_id": "branch_balance_target"
+    },
+    {
+      "line": 1232,
+      "expr": "\\eta_{\\mathrm{crosstalk}} < 0.01",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1232,
+      "expr": "< 1\\%",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1234,
+      "expr": "\\delta Q_{\\mathrm{xt}} = \\eta_{\\mathrm{crosstalk}} \\cdot Q_{\\ON}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1235,
+      "expr": "Q_{\\ON} \\sim \\bar{n}\\hbar\\omega \\approx 4.64 \\times 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1236,
+      "expr": "\\eta < 0.01",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1237,
+      "expr": "\\delta Q_{\\mathrm{xt}} < 4.64 \\times 10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1238,
+      "expr": "\\Delta Q_{\\mathrm{target}} \\approx 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1239,
+      "expr": "\\bar{n} \\gtrsim 10",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1240,
+      "expr": "\\eta < 10^{-3}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1256,
+      "expr": "\\mathcal{F} \\gtrsim 0.99",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1258,
+      "expr": "\\mathcal{F} > 0.9",
+      "actionable": true,
+      "mapping_id": "fidelity_gate_target"
+    },
+    {
+      "line": 1263,
+      "expr": "X",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1263,
+      "expr": "Y",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1264,
+      "expr": "\\avg{Q}_{\\ON}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1264,
+      "expr": "\\avg{\\Delta Q}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1273,
+      "expr": "< \\Delta Q_{\\mathrm{target}} \\approx 9.57\\times10^{-5}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1275,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1277,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1277,
+      "expr": "\\mathcal{F}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1278,
+      "expr": "\\Delta Q > 3\\sigma",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1281,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1287,
+      "expr": "T_2",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1288,
+      "expr": "T_2 \\gtrsim 50~\\mu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1289,
+      "expr": "\\tau_{\\mathrm{cav}} = \\mathcal{Q}/\\omega \\approx 1.1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1293,
+      "expr": "\\gtrsim 10~\\mu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1294,
+      "expr": "\\tau_c \\sim 10",
+      "actionable": true,
+      "mapping_id": "tau_c_order_10us"
+    },
+    {
+      "line": 1295,
+      "expr": "50~\\mu",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1295,
+      "expr": "\\sim 100",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1298,
+      "expr": "\\tau_c \\approx 8~\\mu",
+      "actionable": true,
+      "mapping_id": "tau_c_8us"
+    },
+    {
+      "line": 1298,
+      "expr": "T_1 = T_2 = 50~\\mu",
+      "actionable": true,
+      "mapping_id": "qutip_T1T2_50us"
+    },
+    {
+      "line": 1299,
+      "expr": "\\mathcal{Q}_{\\mathrm{storage}} = 5 \\times 10^7",
+      "actionable": true,
+      "mapping_id": "qutip_Qstorage_5e7"
+    },
+    {
+      "line": 1300,
+      "expr": "\\tau_c / \\tau_{\\mathrm{reversal}} \\approx 78",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1303,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1314,
+      "expr": "|0\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1315,
+      "expr": "H(X) = 0",
+      "actionable": true,
+      "mapping_id": "HX_zero"
+    },
+    {
+      "line": 1315,
+      "expr": "\\MI = 0",
+      "actionable": true,
+      "mapping_id": "mi_zero"
+    },
+    {
+      "line": 1317,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1319,
+      "expr": "\\Delta Q \\approx \\bar{n}\\hbar\\omega_{\\mathrm{eff}}-\\delta Q_{\\leak}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 1320,
+      "expr": "\\MI=0",
+      "actionable": true,
+      "mapping_id": "mi_zero"
+    },
+    {
+      "line": 1326,
+      "expr": "|0\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1326,
+      "expr": "|1\\rangle",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1327,
+      "expr": "H(X)=1",
+      "actionable": true,
+      "mapping_id": "HX_one"
+    },
+    {
+      "line": 1327,
+      "expr": "\\bar{n}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1328,
+      "expr": "\\bar{n} \\approx 0",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1329,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1331,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1331,
+      "expr": "\\bar{n}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1332,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1332,
+      "expr": "\\MI(\\bar{n})",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1333,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1333,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1334,
+      "expr": "\\Delta Q \\ge \\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1335,
+      "expr": "\\Delta Q \\sim h\\nu",
+      "actionable": true,
+      "mapping_id": "deltaQ_hnu"
+    },
+    {
+      "line": 1341,
+      "expr": "\\tau_d",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1344,
+      "expr": "\\tau_d < \\tau_c",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1346,
+      "expr": "\\Delta Q \\approx Q_{\\rec}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1346,
+      "expr": "\\tau_d",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1346,
+      "expr": "\\tau_c",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1347,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1351,
+      "expr": "\\bar{n} \\approx 1",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1352,
+      "expr": "p(1)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1356,
+      "expr": "\\Delta Q \\approx \\bar{n}\\hbar\\omega_{\\mathrm{eff}}-\\delta Q_{\\leak}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 1357,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1358,
+      "expr": "\\Delta Q \\ge \\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1359,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1360,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1360,
+      "expr": "p(1)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1361,
+      "expr": "p(y|x)",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1370,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1375,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1384,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1384,
+      "expr": "2\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1392,
+      "expr": "\\avg{\\Delta Q}_j \\ge \\kB T \\ln 2 \\cdot \\MI_j",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1393,
+      "expr": "j",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1396,
+      "expr": "j",
+      "actionable": false,
+      "mapping_id": null
+    },
+    {
+      "line": 1397,
+      "expr": "r_j \\equiv \\avg{\\Delta Q}_j - \\kB T \\ln 2 \\cdot \\MI_j",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1398,
+      "expr": ">3\\sigma",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1398,
+      "expr": "\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1399,
+      "expr": "\\propto 1/\\sqrt{N}",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1402,
+      "expr": ">3\\sigma",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1403,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1415,
+      "expr": "r_j \\ge 0",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1415,
+      "expr": "3\\sigma",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1417,
+      "expr": "h\\nu \\gg \\kB T",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1421,
+      "expr": "\\avg{\\Delta Q}-\\avg{\\Delta Q}_{\\mathrm{C1}}=m\\,\\MI+b'",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1422,
+      "expr": "\\avg{\\Delta Q}_{\\mathrm{C1}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1431,
+      "expr": "\\Delta Q",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1437,
+      "expr": "\\epsilon_{\\mathrm{bal}} Q_{\\cm}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1439,
+      "expr": "\\delta Q_{\\leak}",
+      "actionable": true,
+      "mapping_id": "deltaQ_leak_symbol"
+    },
+    {
+      "line": 1441,
+      "expr": "Q_{\\mathrm{switch}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1443,
+      "expr": "\\delta Q_{\\mathrm{uncomp}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1444,
+      "expr": "\\delta Q_{\\mathrm{nl}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1446,
+      "expr": "\\delta Q_{\\mathrm{drift}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1452,
+      "expr": "\\delta Q_{\\mathrm{uncomp}}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1459,
+      "expr": "\\avg{\\Delta Q}",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1470,
+      "expr": "|\\epsilon_{\\mathrm{bal}}|<10^{-4}",
+      "actionable": true,
+      "mapping_id": "branch_balance_target"
+    },
+    {
+      "line": 1471,
+      "expr": "\\mathcal{F}(100~\\mathrm{ns})>0.99",
+      "actionable": true,
+      "mapping_id": "fidelity_design_target"
+    },
+    {
+      "line": 1472,
+      "expr": "\\ge 40",
+      "actionable": true,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1473,
+      "expr": "\\delta Q_{\\leak} \\ll \\kB T\\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1474,
+      "expr": "f_{\\mathrm{mod}} \\ll 1/(2\\pi\\tau_{\\mathrm{th}})",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1492,
+      "expr": "\\kB T\\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1518,
+      "expr": "\\MI",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1540,
+      "expr": "h\\nu \\gg \\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1546,
+      "expr": "r=\\Delta Q-\\kB T \\ln 2\\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1549,
+      "expr": "\\kB T \\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1563,
+      "expr": "\\avg{Q_{\\rec}} \\geq \\kB T \\ln 2 \\cdot \\MI",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    },
+    {
+      "line": 1577,
+      "expr": "\\gtrsim 10",
+      "actionable": false,
+      "mapping_id": "alpha_beta_half"
+    },
+    {
+      "line": 1581,
+      "expr": "\\Delta Q \\sim h\\nu \\gg \\kB T\\ln 2",
+      "actionable": true,
+      "mapping_id": "kBT_ln2"
+    }
+  ],
+  "inline_mapping_patterns": {
+    "\\\\kB\\s*T\\s*\\\\ln\\s*2": "kBT_ln2",
+    "\\\\beta\\s*=\\s*1/\\(\\s*\\\\kB\\s*T\\s*\\)": "beta_def",
+    "1~\\\\text\\{bit\\}\\s*=\\s*\\\\ln\\s*2~\\\\text\\{nats\\}": "bits_to_nats",
+    "\\\\MI\\s*=\\s*I\\(\\s*X\\s*;\\s*Y\\s*\\)": "mi_alias",
+    "\\\\Delta\\s*Q\\s*\\\\equiv\\s*Q_(?:\\{\\\\ON\\}|\\\\ON)\\s*-\\s*Q_(?:\\{\\\\OFF\\}|\\\\OFF)": "deltaQ_def",
+    "r\\s*\\\\equiv\\s*\\\\Delta\\s*Q\\s*-\\s*\\\\kB\\s*T\\s*\\\\ln\\s*2\\s*\\\\cdot\\s*\\\\MI": "residual_def",
+    "\\\\sigma_\\{\\\\Delta\\s*Q\\}\\^2": "var_deltaQ",
+    "N\\s*\\\\gtrsim": "shotcount_general",
+    "\\|\\s*\\\\epsilon_\\{\\\\mathrm\\{bal\\}\\}\\s*\\|\\s*<\\s*10\\^\\{-4\\}": "branch_balance_target",
+    "\\\\epsilon_\\{\\\\mathrm\\{bal\\}\\}\\s*<\\s*10\\^\\{-4\\}": "branch_balance_target",
+    "\\\\mathcal\\{F\\}\\(100~\\\\mathrm\\{ns\\}\\)\\s*>\\s*0\\.99": "fidelity_design_target",
+    "\\\\mathcal\\{F\\}\\s*>\\s*0\\.9": "fidelity_gate_target",
+    "p\\s*>\\s*0\\.01": "pvalue_threshold",
+    "T\\s*=\\s*10": "default_T_10mK",
+    "T\\s*\\\\approx\\s*10": "default_T_10mK",
+    "p\\(\\s*0\\s*\\)\\s*=\\s*p\\(\\s*1\\s*\\)\\s*=\\s*1/2": "uniform_prior",
+    "p\\(\\s*X\\s*\\{?\\s*=\\s*\\}?\\s*0\\s*\\)\\s*=\\s*p\\(\\s*X\\s*\\{?\\s*=\\s*\\}?\\s*1\\s*\\)\\s*=\\s*1/2": "uniform_prior",
+    "\\\\bar\\{n\\}\\s*(?:=|\\\\sim)\\s*1": "nbar_one",
+    "\\\\Delta\\s*Q\\s*\\\\sim\\s*h\\\\nu": "deltaQ_hnu",
+    "48\\\\times": "ratio_48x",
+    "\\\\MI\\s*=\\s*1\\b": "mi_one",
+    "\\\\MI\\s*=\\s*0\\b": "mi_zero",
+    "\\\\Delta\\s*S_\\{\\\\mathrm\\{mem\\}\\}\\s*\\\\approx\\s*0": "assume_dS_mem_zero",
+    "\\\\Delta\\s*S_\\{\\\\mathrm\\{sys\\}\\}\\s*\\\\approx\\s*0": "assume_dS_sys_zero",
+    "W\\s*\\\\approx\\s*0": "assume_W_zero",
+    "W\\s*\\\\geq\\s*0": "work_nonnegative",
+    "I\\^\\{\\\\mathrm\\{gain\\}\\}_\\{S:M\\}\\s*\\\\geq\\s*\\\\MI": "gain_ge_mi",
+    "T_1\\s*=\\s*T_2\\s*=\\s*50~\\\\mu": "qutip_T1T2_50us",
+    "T_1=T_2=50~\\\\mu": "qutip_T1T2_50us",
+    "\\\\mathcal\\{Q\\}_\\{\\\\mathrm\\{storage\\}\\}\\s*=\\s*5\\s*\\\\times\\s*10\\^7": "qutip_Qstorage_5e7",
+    "\\\\mathcal\\{Q\\}\\s*=\\s*5\\s*\\\\times\\s*10\\^7": "qutip_Qstorage_5e7",
+    "\\\\mathcal\\{Q\\}\\s*\\\\sim\\s*5\\\\times10\\^7": "qutip_Qstorage_5e7",
+    "\\\\mathcal\\{Q\\}\\s*>\\s*10\\^7": "qutip_Qstorage_gt_1e7",
+    "\\\\omega_r/2\\\\pi\\s*=\\s*7": "nu_r_7ghz",
+    "\\\\omega_r/2\\\\pi\\s*\\\\approx\\s*7": "nu_r_7ghz",
+    "\\\\kappa_\\{\\\\ON\\}/2\\\\pi\\s*=?\\s*5": "kappa_on_5mhz",
+    "\\\\kappa_\\{\\\\OFF\\}/2\\\\pi\\s*\\\\approx\\s*140": "kappa_off_140hz",
+    "\\\\chi/2\\\\pi\\s*=?\\s*2": "chi_2mhz",
+    "N\\s*=\\s*10": "fock_trunc_N10",
+    "\\\\tau_c\\s*\\\\approx\\s*8~\\\\mu": "tau_c_8us",
+    "\\\\tau_c\\s*\\\\sim\\s*10": "tau_c_order_10us",
+    "\\\\approx\\s*78\\\\times": "tau_c_margin_78x",
+    ">\\s*99\\\\.8\\\\%": "capture_eff_998",
+    "E_\\\\gamma\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-3\\}": "photon_energy_4p64e_3_zj",
+    "h\\\\nu\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-3\\}": "photon_energy_4p64e_3_zj",
+    "Q_\\{\\\\mathrm\\{bath\\}\\}\\s*=\\s*\\\\hbar\\\\omega_r\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-3\\}": "photon_energy_4p64e_3_zj",
+    "\\\\sigma_Q\\s*=?\\s*0\\\\.6": "sigmaQ_0p6_zj",
+    "\\\\sigma_Q\\s*(?:=|\\\\approx)\\s*0\\\\.6": "sigmaQ_0p6_zj",
+    "\\\\sigma_Q\\s*=?\\s*0\\\\.32": "sigmaQ_0p32_zj",
+    "\\\\sigma_Q\\s*(?:=|\\\\approx)\\s*0\\\\.32": "sigmaQ_0p32_zj",
+    "\\\\sigma_Q\\s*=\\s*0\\\\.32": "sigmaQ_0p32_zj",
+    "\\\\delta\\s*Q_\\{\\\\leak\\}": "deltaQ_leak_symbol",
+    "\\\\delta\\s*Q_\\{\\\\mathrm\\{leak\\}\\}": "deltaQ_leak_symbol",
+    "\\\\tau_\\{\\\\mathrm\\{th\\}\\}\\s*\\\\sim\\s*30~\\\\mu": "tau_th_30us",
+    "\\\\tau_\\{\\\\mathrm\\{th\\}\\}\\s*\\\\sim\\s*1~\\\\mu": "tau_th_1us",
+    "\\\\Delta\\s*Q_\\{\\\\mathrm\\{target\\}\\}\\s*\\\\approx\\s*9\\\\.57\\\\times10\\^\\{-5\\}": "landauer_floor_9p57e_5_zj",
+    "\\\\sim\\s*9\\\\.57\\\\times10\\^\\{-5\\}": "landauer_floor_9p57e_5_zj",
+    "\\\\kappa_\\{\\\\ON\\}/2\\\\pi\\s*=\\s*5\\\\.0": "kappa_on_5mhz",
+    "\\\\geq\\s*40": "coupler_isolation_ge_40db",
+    "\\\\tau_\\{\\\\mathrm\\{cav\\}\\}\\s*=\\s*\\\\mathcal\\{Q\\}/\\\\omega\\s*\\\\approx\\s*1\\\\.1": "tau_cav_1p1ms",
+    "\\\\delta\\s*Q_\\{\\\\mathrm\\{cav\\}\\}\\s*\\\\approx\\s*4\\\\.1\\s*\\\\times\\s*10\\^\\{-7\\}": "deltaQ_cav_4p1e_7_zj",
+    "\\\\delta\\s*Q_\\{\\\\mathrm\\{coupler\\}\\}\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-7\\}": "deltaQ_coupler_4p64e_7_zj",
+    "\\\\delta\\s*Q_\\{\\\\mathrm\\{qp\\}\\}\\s*<\\s*10\\^\\{-6\\}": "deltaQ_qp_lt_1e_6_zj",
+    "Q_\\{\\\\mathrm\\{pointer\\}\\}\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-3\\}": "Qpointer_1photon",
+    "Q_\\{\\\\mathrm\\{pointer\\}\\}\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-2\\}": "Qpointer_10photon",
+    "h\\\\nu\\s*\\\\approx\\s*4\\\\.64\\s*\\\\times\\s*10\\^\\{-24\\}": "photon_energy_4p64e_24_J",
+    "\\\\Delta\\s*Q_i\\s*=\\s*Q_\\{\\\\ON,i\\}\\s*-\\s*Q_\\{\\\\OFF,i\\}": "deltaQi_def",
+    "\\\\sigma_\\{\\\\bar\\{\\\\Delta\\s*Q\\}\\}\\s*=\\s*\\\\sigma_\\{\\\\Delta\\s*Q\\}/\\\\sqrt\\{N\\}": "stderr_def",
+    "\\\\mathrm\\{SNR\\}\\s*\\\\equiv\\s*\\\\avg\\{\\\\Delta\\s*Q\\}\\s*/\\s*\\\\sigma_\\{\\\\bar\\{\\\\Delta\\s*Q\\}\\}": "snr_def",
+    "\\\\rho_E\\^\\\\{\\\\mathrm\\{th\\}\\\\}\\s*\\\\propto\\s*e\\^\\{-H_E/\\(\\\\kB\\s*T\\)\\}": "thermal_state_def",
+    "\\\\|\\\\alpha\\\\|\\\\^2\\s*=\\s*\\\\|\\\\beta\\\\|\\\\^2\\s*=\\s*1/2": "alpha_beta_half",
+    "H\\(Y\\)\\s*=\\s*1": "HY_one",
+    "H\\(X\\)\\s*=\\s*0": "HX_zero",
+    "H\\(X\\)\\s*=\\s*1": "HX_one",
+    "S_q\\\\(t\\\\{?=\\\\}?0\\\\)\\\\approx\\s*0\\\\.99": "Sq0_approx_0p99",
+    "^=\\s*10$": "bare_eq_10",
+    "^<\\s*100$": "bare_lt_100",
+    "^<\\s*0\\.01$": "bare_lt_0p01",
+    "^<\\s*0\\.1$": "bare_lt_0p1",
+    "^<\\s*0\\.3$": "bare_lt_0p3",
+    "^t\\s*=\\s*0$": "bare_t0"
+  }
+}

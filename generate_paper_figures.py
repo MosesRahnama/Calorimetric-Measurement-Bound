@@ -1,7 +1,4 @@
-"""
-Generate publication-quality figures for Paper A.
-Outputs saved alongside the .tex file for \includegraphics.
-"""
+"""Generate publication figures used in the manuscript."""
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')

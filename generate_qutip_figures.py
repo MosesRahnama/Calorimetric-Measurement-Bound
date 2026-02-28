@@ -30,16 +30,19 @@ print(f'tau_c = {off["tau_c"]/us:.1f} us')
 t = on['tlist'] / us
 fig, axes = plt.subplots(2, 2, figsize=(6.75, 5))
 
-axes[0,0].plot(t, on['n_photon'], 'b-')
-axes[0,0].set_ylabel(r'$\langle n \rangle$')
+axes[0,0].plot(t, on['n_photon'], 'b-', label=r'$\langle n(t)\rangle$')
+axes[0,0].set_ylabel(r'$\langle n \rangle$ (photons)')
 axes[0,0].set_title('(a) Resonator photon number')
+axes[0,0].set_xlabel(r'Time ($\mu$s)')
+axes[0,0].legend(fontsize=7, loc='upper right')
 
-axes[0,1].plot(t, on['Q_bath']/ZJ, 'b-')
+axes[0,1].plot(t, on['Q_bath']/ZJ, 'b-', label=r'$Q_{\mathrm{bath}}(t)$')
 axes[0,1].axhline(bound['kBT_ln2_zJ'], color='green', ls='--', lw=1,
                   label=r'$k_BT\ln 2$')
 axes[0,1].axhline(p.E_photon/ZJ, color='orange', ls=':', lw=1, label=r'$h\nu$')
 axes[0,1].set_ylabel(r'$Q_{\mathrm{bath}}$ (zJ)')
 axes[0,1].set_title('(b) Cumulative heat to bath')
+axes[0,1].set_xlabel(r'Time ($\mu$s)')
 axes[0,1].legend(fontsize=7)
 
 axes[1,0].plot(t, on['S_qubit']/ln2, 'r-', label=r'$S_{\mathrm{qubit}}$')
@@ -50,11 +53,16 @@ axes[1,0].set_title('(c) Subsystem entropies')
 axes[1,0].legend(fontsize=7)
 
 axes[1,1].plot(t, on['off_diag'], 'r-', label=r'$|\rho_{01}|$')
-axes[1,1].plot(t, on['C_rel']/ln2, 'g--', label=r'$C_{\mathrm{rel}}$')
-axes[1,1].set_ylabel('Coherence')
+ax_d = axes[1,1]
+ax_d2 = ax_d.twinx()
+ax_d2.plot(t, on['C_rel']/ln2, 'g--', label=r'$C_{\mathrm{rel}}$')
+ax_d.set_ylabel(r'$|\rho_{01}|$ (dimensionless)')
+ax_d2.set_ylabel(r'$C_{\mathrm{rel}}$ (bits)')
 axes[1,1].set_xlabel(r'Time ($\mu$s)')
 axes[1,1].set_title('(d) Qubit decoherence')
-axes[1,1].legend(fontsize=7)
+lines1, labels1 = ax_d.get_legend_handles_labels()
+lines2, labels2 = ax_d2.get_legend_handles_labels()
+ax_d.legend(lines1 + lines2, labels1 + labels2, fontsize=7, loc='upper right')
 
 fig.tight_layout()
 fig.savefig(OUT / 'fig_qutip_on.pdf', bbox_inches='tight')

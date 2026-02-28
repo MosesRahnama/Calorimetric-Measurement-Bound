@@ -313,13 +313,15 @@ class ControlPredictions:
     # ---- Control 4: prior-variation at fixed strength ----
     def control4(self, p1_array: Optional[np.ndarray] = None) -> dict:
         """Fix n_bar ~ 1.  Vary preparation prior p(1) from 0 to 1.
-        DeltaQ tracks outcome population; I(X;Y) = H_b(p(1)) for strong meas.
+        At fixed measurement strength, the pointer energy is fixed while the
+        realized mutual information varies with the prior through the confusion
+        matrix; the test is the pointwise inequality DeltaQ >= kBT ln2 * I(X;Y).
         Paper ref: Sec. 11.4
 
         Note: In symmetric dispersive readout (n_bar_0 = n_bar_1 = n_bar),
-        DeltaQ would be constant. The paper's prediction that 'DeltaQ tracks
-        p(1)' is consistent with an asymmetric readout model.
-        We implement both and flag the difference."""
+        DeltaQ is approximately prior-independent. If the readout is asymmetric
+        (state-conditioned absorption or imbalance), DeltaQ can acquire a prior
+        dependence. We implement both and flag the difference."""
         if p1_array is None:
             p1_array = np.linspace(0.0, 1.0, 101)
 
@@ -770,9 +772,9 @@ def print_full_report(p: Params, mc_shots: int = 0):
         violated = c4['p1'][np.array(c4['residual_asym_zJ']) < 0]
         if len(violated) > 0:
             print(f'    Violated for p(1) in [{violated[0]:.3f}, {violated[-1]:.3f}]')
-    print(f'  NOTE: Paper says "DeltaQ tracks p(1)". This is consistent')
-    print(f'        with asymmetric readout. With symmetric dispersive')
-    print(f'        readout, DeltaQ would be constant vs p(1).')
+    print(f'  NOTE: With symmetric dispersive readout, DeltaQ is approximately')
+    print(f'        prior-independent at fixed n_bar. Prior-dependence is a')
+    print(f'        diagnostic of asymmetry (modeled here as DeltaQ proportional to p(1)).')
 
     # ---- Consistency report ----
     report = ConsistencyReport(dq)
