@@ -1,6 +1,6 @@
 # Calorimetric Signature of Quantum Measurement
 
-Simulation code, supplementary material, and publication figures for:
+Simulation code and publication figures for:
 
 > **"Calorimetric Signature of Quantum Measurement:
 > A Record-Formation Heat Bound and Differential Microcalorimetry Test"**
@@ -21,15 +21,6 @@ Simulation code, supplementary material, and publication figures for:
 │   ├── qutip_report.md/.pdf    Lindblad simulation output
 │   ├── fig1 -- fig9 .png       Diagnostic figures
 │   ├── qutip_*.png             QuTiP simulation figures
-│   └── README.md
-│
-├── Supplements/            # Archival copies bundled with arXiv submission
-│   ├── simulation.py           (identical to Simulations/)
-│   ├── qutip_simulation.py     (identical to Simulations/)
-│   ├── run_full_audit.py       (identical to Simulations/)
-│   ├── audit_report.pdf        (identical to Simulations/)
-│   ├── qutip_report.pdf        (identical to Simulations/)
-│   ├── README.txt              Original supplement readme
 │   └── README.md
 │
 ├── figures/                # Publication figures used in the manuscript
