@@ -1,4 +1,7 @@
-"""Generate publication figures used in the manuscript."""
+"""
+Generate publication-quality figures for Paper A.
+Outputs saved alongside the .tex file for \includegraphics.
+"""
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -12,7 +15,7 @@ from simulation import (
     MI_vs_nbar, k_B, h_pl, ln2, ZJ, us
 )
 
-OUT = Path(__file__).parent / 'figures'
+OUT = Path(__file__).parent
 p = Params()
 dq = DerivedQuantities(p)
 cp = ControlPredictions(dq)

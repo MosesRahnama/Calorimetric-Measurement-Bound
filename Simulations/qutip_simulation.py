@@ -449,7 +449,7 @@ def write_report(on: dict, off: dict, bound: dict, p: QParams):
     A('')
     A(f'### Reversibility time tau_c (OFF branch)')
     A(f'- **tau_c = {off["tau_c"]/us:.1f} us** (F < 0.9 criterion)')
-    A(f'- Manuscript estimate: 10 to 50 us')
+    A(f'- Manuscript estimate: 8 to 50 us')
     margin = off["tau_c"] / (100*ns)
     A(f'- Margin over 100 ns reversal window: **{margin:.0f}x**')
     A(f'- Storage cavity lifetime: {1/p.kappa_off/us:.0f} us')
@@ -464,10 +464,10 @@ def write_report(on: dict, off: dict, bound: dict, p: QParams):
     A(f'The OFF branch maintains reversal fidelity F > 0.9 for delays up to ')
     A(f'tau_c = {off["tau_c"]/us:.1f} us, providing {margin:.0f}x margin ')
     A(f'over the 100 ns reversal window. ')
-    if off["tau_c"]/us >= 10:
-        A(f'This is consistent with the manuscript estimate of 10 to 50 us.')
+    if off["tau_c"]/us >= 8:
+        A(f'This is consistent with the manuscript estimate of 8 to 50 us.')
     else:
-        A(f'This is below the manuscript estimate of 10 to 50 us, ')
+        A(f'This is below the manuscript estimate of 8 to 50 us, ')
         A(f'suggesting the estimate may need revision for the chosen parameters.')
     A('')
 

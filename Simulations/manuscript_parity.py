@@ -227,7 +227,7 @@ def build_inline_mappings() -> Dict[str, str]:
         r"\\chi/2\\pi\s*=?\s*2": "chi_2mhz",
         r"N\s*=\s*10": "fock_trunc_N10",
         r"\\tau_c\s*\\approx\s*8~\\mu": "tau_c_8us",
-        r"\\tau_c\s*\\sim\s*10": "tau_c_order_10us",
+        r"\\tau_c\s*\\sim\s*8": "tau_c_order_8us",
         r"\\approx\s*78\\times": "tau_c_margin_78x",
         r">\s*99\\.8\\%": "capture_eff_998",
         r"E_\\gamma\s*\\approx\s*4\\.64\s*\\times\s*10\^\{-3\}": "photon_energy_4p64e_3_zj",

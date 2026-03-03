@@ -37,7 +37,7 @@
 
 ### Reversibility time tau_c (OFF branch)
 - **tau_c = 7.8 us** (F < 0.9 criterion)
-- Manuscript estimate: 10 to 50 us
+- Manuscript estimate: 8 to 50 us
 - Margin over 100 ns reversal window: **78x**
 - Storage cavity lifetime: 1137 us
 
@@ -52,7 +52,7 @@ Landauer minimum. The bound is trivially satisfied.
 The OFF branch maintains reversal fidelity F > 0.9 for delays up to 
 tau_c = 7.8 us, providing 78x margin 
 over the 100 ns reversal window. 
-This is below the manuscript estimate of 10 to 50 us, 
+This is below the manuscript estimate of 8 to 50 us, 
 suggesting the estimate may need revision for the chosen parameters.
 
 ## Model Assumptions

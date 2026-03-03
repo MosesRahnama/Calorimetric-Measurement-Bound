@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-OUT = Path(__file__).parent / 'figures'
+OUT = Path(__file__).parent
 us = 1e-6; ns = 1e-9; ZJ = 1e-21; ln2 = np.log(2)
 
 plt.rcParams.update({
