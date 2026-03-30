@@ -69,8 +69,8 @@ ax2.tick_params(axis='y', labelcolor=color_mi)
 # Combined legend
 lines1, labels1 = ax1.get_legend_handles_labels()
 lines2, labels2 = ax2.get_legend_handles_labels()
-ax1.legend(lines1 + lines2, labels1 + labels2, loc='center right',
-           fontsize=7.5, framealpha=0.9)
+ax1.legend(lines1 + lines2, labels1 + labels2, loc='lower right',
+           fontsize=7.5, framealpha=0.9, bbox_to_anchor=(0.98, 0.02))
 
 fig.tight_layout()
 fig.savefig(OUT / 'fig_sensitivity.pdf', bbox_inches='tight')

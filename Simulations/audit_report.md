@@ -1,6 +1,6 @@
 # Paper A — Full Simulation Audit Report
 
-**Generated:** 2026-03-03 21:19:49  
+**Generated:** 2026-03-30 19:38:42  
 **Script:** `run_full_audit.py`  
 **Monte Carlo shots:** 5,000,000  
 
@@ -92,12 +92,18 @@ Condition: $(1 - \mathcal{F}) \times Q_{\mathrm{pointer}} \ll k_BT\ln 2$
 - $I(X;Y)$ range: [0.0091, 0.9908] bits
 - All operating points satisfy bound: **True**
 - Minimum residual: 3.44e-05 zJ
+- Interpretation: reduced-model support for pointwise bound consistency across the sweep; not a near-floor Landauer validation.
+
+### Control 3: Reversal-Delay Timing Proxy
+- Heuristic proxy $\tau_c = 11.37$ $\mu$s
+- Recovery fidelity at 100 ns: 0.9999
+- Reduced-model note: this is a timing proxy for reversibility loss, not a direct computation of the manuscript's calorimetric $t_Q$ marker.
 
 ### Control 4: Prior Variation
 - Symmetric readout: all satisfy bound = **True**
 - Asymmetric readout: all satisfy bound = **True**
 
-## 8. Monte Carlo Validation
+## 8. Monte Carlo Support
 
 | Metric | $\sigma_Q = 0.32$ zJ | $\sigma_Q = 0.60$ zJ |
 |--------|---------------------|---------------------|
@@ -113,7 +119,9 @@ Condition: $(1 - \mathcal{F}) \times Q_{\mathrm{pointer}} \ll k_BT\ln 2$
 
 ## 9. Consistency Report
 
-**54 passed, 0 issues**
+Covered numerical checks and physical invariants only; a clean table here does not prove full manuscript parity.
+
+**61 covered checks passed, 0 flagged issues**
 
 | # | Status | Check |
 |---|--------|-------|
@@ -155,22 +163,29 @@ Condition: $(1 - \mathcal{F}) \times Q_{\mathrm{pointer}} \ll k_BT\ln 2$
 | 36 | PASS | QuTiP tau_c [us] |
 | 37 | PASS | QuTiP tau_c margin |
 | 38 | PASS | QuTiP Q_bath [zJ] |
-| 39 | PASS | QuTiP Q/kBTln2 ratio |
-| 40 | PASS | QuTiP Landauer bound satisfied |
-| 41 | PASS | QuTiP F(100ns) > 0.99 |
-| 42 | PASS | QuTiP tau_c grid convergence (under 3%) |
-| 43 | PASS | Q_cal [zJ] |
-| 44 | PASS | kBT_ln2 [J] |
-| 45 | PASS | E_photon [J] |
-| 46 | PASS | sigma_Q_opt [J] |
-| 47 | PASS | Q_pointer (n=10) [zJ] |
-| 48 | PASS | Coupler 30dB degradation factor |
-| 49 | PASS | P1 lock-in modulation [W] |
-| 50 | PASS | 30us bolometer multiplier |
-| 51 | PASS | Crosstalk (n=10) < DeltaQ_target |
-| 52 | PASS | ON 99% decay within 0.5 us |
-| 53 | PASS | F(100ns) photon-loss analytical > 0.999 |
-| 54 | PASS | Landauer integration at 30us: days to weeks |
+| 39 | PASS | QuTiP qubit entropy within [0,1] bit |
+| 40 | PASS | QuTiP C_rel within [0,1] bit |
+| 41 | PASS | QuTiP S_q(t=0) [bits] |
+| 42 | PASS | QuTiP hv/kBTln2 energy ratio |
+| 43 | PASS | QuTiP bound-satisfaction ratio |
+| 44 | PASS | QuTiP Landauer bound satisfied |
+| 45 | PASS | QuTiP F(100ns) > 0.99 |
+| 46 | PASS | QuTiP tau_c grid convergence (under 3%) |
+| 47 | PASS | n_th at 100mK |
+| 48 | PASS | n_th at 50mK |
+| 49 | PASS | DeltaT_Landauer rounded [nK] |
+| 50 | PASS | Q_cal [zJ] |
+| 51 | PASS | kBT_ln2 [J] |
+| 52 | PASS | E_photon [J] |
+| 53 | PASS | sigma_Q_opt [J] |
+| 54 | PASS | Q_pointer (n=10) [zJ] |
+| 55 | PASS | Coupler 30dB degradation factor |
+| 56 | PASS | P1 lock-in modulation [W] |
+| 57 | PASS | 30us bolometer multiplier |
+| 58 | PASS | Crosstalk (n=10) < DeltaQ_target |
+| 59 | PASS | ON 99% decay within 0.5 us |
+| 60 | PASS | F(100ns) photon-loss analytical > 0.999 |
+| 61 | PASS | Landauer integration at 30us: days to weeks |
 
 ## 10. Generated Figures
 
@@ -190,13 +205,13 @@ OFF-branch leakage budget breakdown (pie chart) and comparison to the 15% requir
 
 ![fig3_control2_measurement_strength.png](fig3_control2_measurement_strength.png)
 
-Control 2: ΔQ and I(X;Y) vs pointer photon number n̄, showing the Landauer bound is satisfied at all measurement strengths.
+Control 2: ΔQ and I(X;Y) vs pointer photon number n̄ in the reduced model, supporting pointwise bound consistency across the sweep.
 
 ### fig4_control3_reversal_delay.png
 
 ![fig4_control3_reversal_delay.png](fig4_control3_reversal_delay.png)
 
-Control 3: ΔQ and recovery fidelity vs reversal delay τ_d, showing the transition at τ_c.
+Control 3: ΔQ and recovery fidelity vs reversal delay τ_d in a heuristic timing-proxy model; this is not a direct t_Q extraction.
 
 ### fig5_control4_prior_variation.png
 
@@ -214,7 +229,7 @@ Required shot count and integration time vs bath temperature.
 
 ![fig7_monte_carlo.png](fig7_monte_carlo.png)
 
-Monte Carlo validation (5,000,000 shots) showing ΔQ histograms agree with analytic Gaussian predictions.
+Monte Carlo support (5,000,000 shots) showing ΔQ histograms are consistent with the analytic Gaussian model.
 
 ### fig8_thermal_response.png
 

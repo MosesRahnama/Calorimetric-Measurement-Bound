@@ -185,6 +185,20 @@ def run_on_branch(p: QParams) -> dict:
     # Heat to bath: Q = hbar * omega_r * (n(0) - n(t))
     Q_bath = p.E_photon * (n_photon[0] - n_photon)
 
+    # Entropies and coherence are stored in bits; enforce physical bounds here
+    # so downstream reporting cannot silently propagate impossible values.
+    tol = 1e-6
+    if np.min(S_qubit) < -tol or np.max(S_qubit) > 1.0 + tol:
+        raise ValueError(
+            f'Qubit entropy left physical range [0,1] bits: '
+            f'min={np.min(S_qubit):.4f}, max={np.max(S_qubit):.4f}'
+        )
+    if np.min(C_rel) < -tol or np.max(C_rel) > 1.0 + tol:
+        raise ValueError(
+            f'Qubit coherence left physical range [0,1] bits: '
+            f'min={np.min(C_rel):.4f}, max={np.max(C_rel):.4f}'
+        )
+
     return {
         'tlist': tlist, 'n_photon': n_photon, 'Q_bath': Q_bath,
         'S_qubit': S_qubit, 'S_res': S_res, 'C_rel': C_rel,
@@ -277,15 +291,84 @@ def run_off_branch_sweep(p: QParams, n_delays: int = 35) -> dict:
 
 
 # ============================================================
+# S_q vs n_bar sweep (RL-10 / RL-29 support)
+# ============================================================
+def sweep_Sq_vs_nbar(n_bar_values=None, p_base: QParams = None) -> dict:
+    """Run the ON-branch Lindblad at multiple n_bar to extract the
+    qubit entropy S_q at t=0 (post-premeasurement) and during Stage 2.
+
+    This establishes the n_bar range where Delta S_sys ~ 0 holds
+    (the simplified bound is valid) versus where the full bound is needed.
+    """
+    if n_bar_values is None:
+        n_bar_values = [0.01, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 2.0, 5.0]
+    if p_base is None:
+        p_base = QParams()
+
+    results = []
+    for nb in n_bar_values:
+        p = QParams(
+            n_bar=nb, T_bath=p_base.T_bath, T1=p_base.T1, T2=p_base.T2,
+            kappa_on=p_base.kappa_on, Q_storage=p_base.Q_storage,
+            N_fock=max(p_base.N_fock, int(3*nb + 7)),
+        )
+        on = run_on_branch(p)
+        Sq_start = float(on['S_qubit'][0])
+        Sq_end = float(on['S_qubit'][-1])
+        Sq_min = float(np.min(on['S_qubit']))
+        Delta_Sq = abs(Sq_end - Sq_start)
+        results.append({
+            'n_bar': nb,
+            'Sq_start_bits': Sq_start,
+            'Sq_end_bits': Sq_end,
+            'Sq_min_bits': Sq_min,
+            'Delta_Sq_bits': Delta_Sq,
+            'simplified_bound_ok': Sq_min >= 0.9,
+        })
+        print(f'  n_bar={nb:.2f}: S_q(0)={Sq_start:.3f}, '
+              f'S_q(end)={Sq_end:.3f}, min={Sq_min:.3f} bits, '
+              f'Delta={Delta_Sq:.4f} {"OK" if Sq_min >= 0.9 else "NEEDS FULL BOUND"}')
+    return {
+        'n_bar_values': [r['n_bar'] for r in results],
+        'results': results,
+        'threshold_nbar': min(
+            (r['n_bar'] for r in results if r['simplified_bound_ok']),
+            default=None
+        ),
+    }
+
+
+# ============================================================
+# n_th temperature verification (RL-13 / RL-17 support)
+# ============================================================
+def verify_nth_temperatures(p_base: QParams = None) -> dict:
+    """Compute n_th at several temperatures to cross-check manuscript values."""
+    if p_base is None:
+        p_base = QParams()
+    temps_mK = [10, 50, 100, 200]
+    results = []
+    for T_mK in temps_mK:
+        T_K = T_mK * 1e-3
+        n_th = 1.0 / (np.exp(hbar * p_base.omega_r / (k_B * T_K)) - 1)
+        results.append({
+            'T_mK': T_mK,
+            'n_th': n_th,
+            'negligible': n_th < 1e-3,
+        })
+        print(f'  T={T_mK} mK: n_th = {n_th:.2e} '
+              f'({"negligible" if n_th < 1e-3 else "NOT negligible"})')
+    return {'temperatures': results}
+
+
+# ============================================================
 # Test manuscript bound
 # ============================================================
 def test_bound(on: dict, p: QParams) -> dict:
     kBT_ln2 = k_B * p.T_bath * ln2
     Q_total = on['Q_bath'][-1]  # total heat at end of Stage 2
-    C_destroyed_nats = on['C_rel'][0] - on['C_rel'][-1]
-    C_destroyed_bits = C_destroyed_nats / ln2
+    C_destroyed_bits = float(on['C_rel'][0] - on['C_rel'][-1])
 
-    # Coherence-based bound: Q >= kBT * C_rel_destroyed (nats)
+    # Coherence-based bound: Q >= kBT ln2 * C_rel_destroyed (bits)
     # NOTE: C_rel here is the qubit's REDUCED-STATE coherence in the
     # computational basis.  After premeasurement, the qubit is already
     # entangled with the resonator, so its reduced-state C_rel starts
@@ -296,15 +379,29 @@ def test_bound(on: dict, p: QParams) -> dict:
     # it means the qubit-marginal C_rel is not the right observable for
     # bounding heat in this entangled model.  The Landauer bound
     # (Q >= kBT ln2 per bit of I(X;Y)) remains the primary test.
-    coherence_bound_applicable = C_destroyed_nats > 0
-    bound_coherence = k_B * p.T_bath * max(0, C_destroyed_nats)
+    coherence_bound_applicable = C_destroyed_bits > 0
+    bound_coherence = kBT_ln2 * max(0.0, C_destroyed_bits)
 
-    # Landauer bound: Q >= kBT * ln2 * I(X;Y) [with I(X;Y) ~ 1 bit for pure state]
-    bound_landauer = kBT_ln2 * 1.0  # 1 bit
+    # Landauer bound: Q >= kBT * ln2 * I(X;Y)
+    # Compute MI from the model: for |psi_PM> = (|0>|a> + |1>|-a>)/sqrt(2),
+    # MI depends on distinguishability of pointer states |a> and |-a>.
+    # Overlap: |<a|-a>|^2 = exp(-4|a|^2) = exp(-4*n_bar).
+    # For homodyne discrimination: p_err = 0.5 * erfc(sqrt(n_bar)).
+    from scipy.special import erfc as _erfc
+    p_err = 0.5 * _erfc(np.sqrt(p.n_bar))
+    # I(X;Y) for uniform prior through BSC: H(Y) - H_b(p_err)
+    # With uniform prior: p(Y=0) = 0.5, so H(Y) = 1 bit.
+    def _hb(q):
+        if q <= 0 or q >= 1:
+            return 0.0
+        return -q * np.log2(q) - (1 - q) * np.log2(1 - q)
+    MI_bits = 1.0 - _hb(p_err)  # uniform prior: H(Y) = 1
+    bound_landauer = kBT_ln2 * MI_bits
 
     return {
         'Q_total_zJ': Q_total / ZJ,
         'kBT_ln2_zJ': kBT_ln2 / ZJ,
+        'MI_bits': MI_bits,
         'C_destroyed_bits': C_destroyed_bits,
         'coherence_bound_applicable': coherence_bound_applicable,
         'bound_coherence_zJ': bound_coherence / ZJ,
@@ -336,7 +433,7 @@ def plot_all(on: dict, off: dict, bound: dict, p: QParams):
     axes[0,1].set_ylabel(r'$|\rho_{01}|$')
     axes[0,1].set_title('Qubit coherence')
 
-    axes[0,2].plot(t_us, on['C_rel'] / ln2, 'g-', lw=1.5)
+    axes[0,2].plot(t_us, on['C_rel'], 'g-', lw=1.5)
     axes[0,2].set_ylabel(r'$C_{\mathrm{rel}}$ (bits)')
     axes[0,2].set_title('Relative entropy of coherence')
 
@@ -350,8 +447,8 @@ def plot_all(on: dict, off: dict, bound: dict, p: QParams):
     axes[1,0].set_title('Cumulative heat to bath')
     axes[1,0].legend()
 
-    axes[1,1].plot(t_us, on['S_qubit']/ln2, 'r-', lw=1.5, label=r'$S_q$')
-    axes[1,1].plot(t_us, on['S_res']/ln2, 'b--', lw=1.5, label=r'$S_r$')
+    axes[1,1].plot(t_us, on['S_qubit'], 'r-', lw=1.5, label=r'$S_q$')
+    axes[1,1].plot(t_us, on['S_res'], 'b--', lw=1.5, label=r'$S_r$')
     axes[1,1].set_ylabel('Entropy (bits)')
     axes[1,1].set_xlabel(r'Time ($\mu$s)')
     axes[1,1].set_title('Subsystem entropies')
@@ -407,7 +504,8 @@ def plot_all(on: dict, off: dict, bound: dict, p: QParams):
 # ============================================================
 # Report
 # ============================================================
-def write_report(on: dict, off: dict, bound: dict, p: QParams):
+def write_report(on: dict, off: dict, bound: dict, p: QParams,
+                  sq_sweep: dict = None, nth_check: dict = None):
     L = []
     A = L.append
 
@@ -434,22 +532,24 @@ def write_report(on: dict, off: dict, bound: dict, p: QParams):
     A(f'- Q_bath(end) = **{bound["Q_total_zJ"]:.4e} zJ**')
     A(f'- Pointer energy hv = {p.E_photon/ZJ:.4e} zJ')
     A(f'- k_BT ln 2 = {bound["kBT_ln2_zJ"]:.4e} zJ')
-    A(f'- Ratio Q/k_BT_ln2 = **{bound["ratio_Q_over_landauer"]:.1f}x**')
+    A(f'- I(X;Y) from model = **{bound["MI_bits"]:.3f} bits**')
+    A(f'- Energy ratio Q/k_BT_ln2 = **{bound["Q_total_zJ"]/bound["kBT_ln2_zJ"]:.1f}x**')
+    A(f'- Bound-satisfaction ratio Q/(k_BT_ln2 * MI) = **{bound["ratio_Q_over_landauer"]:.1f}x**')
     A(f'- Landauer bound satisfied: **{bound["satisfied_landauer"]}**')
     A('')
     A(f'### Qubit-marginal coherence (C_rel)')
-    A(f'- C_rel(t=0) = {on["C_rel"][0]/ln2:.4f} bits')
-    A(f'- C_rel(end) = {on["C_rel"][-1]/ln2:.4f} bits')
+    A(f'- C_rel(t=0) = {on["C_rel"][0]:.4f} bits')
+    A(f'- C_rel(end) = {on["C_rel"][-1]:.4f} bits')
     A(f'- Delta C_rel = {bound["C_destroyed_bits"]:.4f} bits')
     if not bound['coherence_bound_applicable']:
         A(f'- **Note**: qubit-marginal C_rel is not monotonically decreasing')
         A(f'  in this entangled model (the qubit starts mixed after premeasurement).')
-        A(f'  The coherence-based bound Q >= kBT * C_rel is not the appropriate')
+        A(f'  The coherence-based bound Q >= kBT ln2 * C_rel is not the appropriate')
         A(f'  test here; the Landauer bound Q >= kBT ln2 * I(X;Y) is the primary metric.')
     A('')
     A(f'### Reversibility time tau_c (OFF branch)')
     A(f'- **tau_c = {off["tau_c"]/us:.1f} us** (F < 0.9 criterion)')
-    A(f'- Manuscript estimate: 8 to 50 us')
+    A(f'- Manuscript estimate: 8 to 15 us (baseline parameters)')
     margin = off["tau_c"] / (100*ns)
     A(f'- Margin over 100 ns reversal window: **{margin:.0f}x**')
     A(f'- Storage cavity lifetime: {1/p.kappa_off/us:.0f} us')
@@ -460,16 +560,47 @@ def write_report(on: dict, off: dict, bound: dict, p: QParams):
     A(f'which is {bound["ratio_Q_over_landauer"]:.0f}x the Landauer floor. ')
     A(f'This is expected: in the deep-quantum regime (hv >> kBT ln2), ')
     A(f'the deposited energy is dominated by the pointer photon energy, not the ')
-    A(f'Landauer minimum. The bound is trivially satisfied.\n')
+    A(f'near-floor Landauer minimum. This supports internal consistency of the ')
+    A(f'model rather than isolating a close-to-saturation Landauer signal.\n')
     A(f'The OFF branch maintains reversal fidelity F > 0.9 for delays up to ')
     A(f'tau_c = {off["tau_c"]/us:.1f} us, providing {margin:.0f}x margin ')
     A(f'over the 100 ns reversal window. ')
-    if off["tau_c"]/us >= 8:
-        A(f'This is consistent with the manuscript estimate of 8 to 50 us.')
+    if off["tau_c"]/us >= 7.5:
+        A(f'This is consistent with the manuscript estimate of 8 to 15 us '
+          f'for baseline parameters.')
     else:
-        A(f'This is below the manuscript estimate of 8 to 50 us, ')
-        A(f'suggesting the estimate may need revision for the chosen parameters.')
+        A(f'This is below the manuscript estimate of 8 to 15 us, '
+          f'suggesting the estimate may need revision for the chosen parameters.')
     A('')
+
+    if sq_sweep is not None:
+        A('## Qubit Entropy vs n_bar (Simplified-Bound Validity)\n')
+        A('| n_bar | S_q(t=0) [bits] | S_q(end) [bits] | S_q(min) [bits] | Delta S_q | Simplified OK? |')
+        A('|-------|-----------------|-----------------|-----------------|-----------|----------------|')
+        for r in sq_sweep['results']:
+            ok_str = 'YES' if r['simplified_bound_ok'] else 'NO'
+            A(f'| {r["n_bar"]:.2f} | {r["Sq_start_bits"]:.3f} | '
+              f'{r["Sq_end_bits"]:.3f} | {r["Sq_min_bits"]:.3f} | '
+              f'{r["Delta_Sq_bits"]:.4f} | {ok_str} |')
+        if sq_sweep['threshold_nbar'] is not None:
+            A(f'\n**Threshold:** Simplified bound (Eq. 3) is valid for '
+              f'n_bar >= {sq_sweep["threshold_nbar"]:.2f} '
+              f'(where S_q >= 0.9 bit throughout Stage 2).')
+            A(f'For n_bar < {sq_sweep["threshold_nbar"]:.2f}, the full bound '
+              f'including Delta S_sys correction must be used.\n')
+        A('')
+
+    if nth_check is not None:
+        A('## Thermal Photon Occupation vs Temperature\n')
+        A('| T (mK) | n_th | Negligible? |')
+        A('|--------|------|-------------|')
+        for r in nth_check['temperatures']:
+            neg = 'Yes' if r['negligible'] else '**No**'
+            A(f'| {r["T_mK"]} | {r["n_th"]:.2e} | {neg} |')
+        A('\nFor elevated-temperature operation (50-100 mK), n_th is no longer '
+          'negligible and the heat formula Q_bath = hbar*omega_r*(n(0)-n(t)) '
+          'must be corrected for thermal photon exchange.\n')
+        A('')
 
     A('## Model Assumptions\n')
     A('1. **Finite Fock space** (N={}): adequate for n_bar={:.0f}.'.format(p.N_fock, p.n_bar))
@@ -516,7 +647,9 @@ def main():
 
     print('[2/4] Testing bound...')
     bound = test_bound(on, p)
-    print(f'  Q/kBTln2 = {bound["ratio_Q_over_landauer"]:.1f}x')
+    print(f'  MI (from model) = {bound["MI_bits"]:.3f} bits')
+    print(f'  Q/(kBTln2*MI) = {bound["ratio_Q_over_landauer"]:.1f}x')
+    print(f'  Q/kBTln2 (energy ratio) = {bound["Q_total_zJ"]/(k_B*p.T_bath*ln2/ZJ):.1f}x')
     print(f'  Landauer bound satisfied: {bound["satisfied_landauer"]}')
     if not bound['coherence_bound_applicable']:
         print(f'  C_rel note: qubit-marginal coherence not monotonic '
@@ -528,9 +661,20 @@ def main():
     print(f'  tau_c = {off["tau_c"]/us:.1f} us')
     print(f'  Margin = {off["tau_c"]/(100*ns):.0f}x over 100 ns window')
 
-    print('[4/4] Plots and report...')
+    print('[4/6] Plots and report...')
     plot_all(on, off, bound, p)
-    rpt = write_report(on, off, bound, p)
+
+    print('[5/6] S_q vs n_bar sweep (RL-10 validity range)...')
+    sq_sweep = sweep_Sq_vs_nbar(p_base=p)
+    if sq_sweep['threshold_nbar'] is not None:
+        print(f'  Simplified bound valid for n_bar >= {sq_sweep["threshold_nbar"]:.2f}')
+    else:
+        print('  WARNING: simplified bound not valid at any tested n_bar')
+
+    print('[6/6] n_th temperature verification (RL-13/RL-17)...')
+    nth_check = verify_nth_temperatures(p_base=p)
+
+    rpt = write_report(on, off, bound, p, sq_sweep=sq_sweep, nth_check=nth_check)
 
     print(f'\n  Report: {rpt.name}')
     print(f'  Figures: qutip_time_resolved.png, qutip_tau_c_extraction.png')

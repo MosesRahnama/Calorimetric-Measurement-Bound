@@ -289,6 +289,7 @@ class ControlPredictions:
     def control3(self, tau_d_array: Optional[np.ndarray] = None,
                  tau_c: Optional[float] = None) -> dict:
         """Sweep delay tau_d between premeasurement and uncompute.
+        This is a reduced phenomenological proxy, not a direct t_Q extraction.
         For tau_d < tau_c: OFF succeeds, full DeltaQ.
         For tau_d > tau_c: OFF fails, DeltaQ -> 0.
         Paper ref: Sec. 11.3"""
@@ -325,7 +326,10 @@ class ControlPredictions:
         if p1_array is None:
             p1_array = np.linspace(0.0, 1.0, 101)
 
-        MI_arr = np.array([binary_entropy(p1) for p1 in p1_array])
+        # Use BSC model at actual n_bar (not ideal-measurement H_b(p1))
+        p_err = readout_error_prob(self.p.n_bar)
+        MI_arr = np.array([mutual_information_bsc(p1, p_err)
+                           for p1 in p1_array])
         bound_arr = self.dq.kBT_ln2 * MI_arr
 
         # Model A: symmetric readout (DeltaQ constant)
@@ -541,7 +545,7 @@ class ConsistencyReport:
         self._check('kappa_OFF/2pi [Hz]',
                      kappa_off / (2 * np.pi), 140, tol=0.05, unit=' Hz')
 
-        # Live QuTiP tau_c and Q_bath checks
+        # Live QuTiP tau_c, Q_bath, and physical-invariant checks
         try:
             from qutip_simulation import (QParams as QP,
                                           run_off_branch_sweep,
@@ -557,8 +561,22 @@ class ConsistencyReport:
             self._check('QuTiP Q_bath [zJ]',
                          bnd['Q_total_zJ'], dq.E_photon / ZJ, tol=0.02,
                          unit=' zJ')
-            self._check('QuTiP Q/kBTln2 ratio',
-                         bnd['ratio_Q_over_landauer'], 48.5, tol=0.02)
+            self._assert('QuTiP qubit entropy within [0,1] bit',
+                          np.min(on['S_qubit']) >= -1e-6 and np.max(on['S_qubit']) <= 1.0 + 1e-6,
+                          f'S_q range = [{np.min(on["S_qubit"]):.4f}, {np.max(on["S_qubit"]):.4f}] bits')
+            self._assert('QuTiP C_rel within [0,1] bit',
+                          np.min(on['C_rel']) >= -1e-6 and np.max(on['C_rel']) <= 1.0 + 1e-6,
+                          f'C_rel range = [{np.min(on["C_rel"]):.4f}, {np.max(on["C_rel"]):.4f}] bits')
+            self._check('QuTiP S_q(t=0) [bits]',
+                         float(on['S_qubit'][0]), 0.99, tol=0.05, unit=' bits')
+            self._check('QuTiP hv/kBTln2 energy ratio',
+                         bnd['Q_total_zJ'] / (dq.kBT_ln2 / ZJ),
+                         48.5, tol=0.02)
+            self._assert('QuTiP bound-satisfaction ratio',
+                          bnd['ratio_Q_over_landauer'] >= 48.5,
+                          f'Q/(kBTln2*MI) = {bnd["ratio_Q_over_landauer"]:.1f} '
+                          f'>= hv/kBTln2 = 48.5 '
+                          f'(MI = {bnd["MI_bits"]:.3f} bits)')
             self._assert('QuTiP Landauer bound satisfied',
                           bnd['satisfied_landauer'],
                           f'Q={bnd["Q_total_zJ"]:.4e} >= '
@@ -580,6 +598,17 @@ class ConsistencyReport:
         except ImportError:
             self._assert('QuTiP import', False,
                           'qutip_simulation.py not found; skipping')
+
+        # ---- n_th at elevated temperatures (Sec. 12.5 roadmap) ----
+        for T_mK, n_th_paper in [(100, 0.036), (50, 1.3e-3)]:
+            T_K = T_mK * 1e-3
+            n_th_calc = 1.0 / (np.exp(h_pl * dq.p.nu_r / (k_B * T_K)) - 1)
+            self._check(f'n_th at {T_mK}mK',
+                         n_th_calc, n_th_paper, tol=0.10)
+
+        # ---- Delta T rounding (Sec. 6, now 96 nK) ----
+        self._check('DeltaT_Landauer rounded [nK]',
+                     round(dq.DeltaT_landauer / 1e-9), 96, tol=0.02, unit=' nK')
 
         # Pointer energy in calibration section (Sec. 10.1)
         Q_cal = 1.0 * hbar * 2 * np.pi * 7e9  # n_bar=1, omega_r/2pi=7GHz
@@ -661,7 +690,8 @@ class ConsistencyReport:
         n_ok = sum(1 for s, _, _ in self.checks if s == 'OK')
         n_fail = sum(1 for s, _, _ in self.checks if s != 'OK')
         lines.append('=' * 72)
-        lines.append(f'  CONSISTENCY REPORT: {n_ok} passed, {n_fail} issues')
+        lines.append(f'  COVERED CHECKS REPORT: {n_ok} passed, {n_fail} flagged issues')
+        lines.append('  Scope: numeric cross-checks and physical invariants only.')
         lines.append('=' * 72)
         for status, name, msg in self.checks:
             marker = '  [OK]  ' if status == 'OK' else '  [!!]  '

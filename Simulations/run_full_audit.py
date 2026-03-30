@@ -175,7 +175,7 @@ def fig3_control2(cp: ControlPredictions, dq: DerivedQuantities):
 # Figure 4: Control 3 — Reversal-Delay Timing Sweep
 # ============================================================
 def fig4_control3(cp: ControlPredictions):
-    """ΔQ and fidelity vs reversal delay τ_d."""
+    """ΔQ and fidelity vs reversal delay τ_d in a reduced proxy model."""
     c3 = cp.control3(tau_d_array=np.logspace(-9, -4, 300))
 
     fig, ax1 = plt.subplots(figsize=(9, 5.5))
@@ -202,8 +202,8 @@ def fig4_control3(cp: ControlPredictions):
     lines2, labels2 = ax2.get_legend_handles_labels()
     ax1.legend(lines1 + lines2, labels1 + labels2, loc='center left', fontsize=9)
 
-    ax1.set_title('Figure 4: Control 3 — Reversal-Delay Timing Sweep\n'
-                  r'($\Delta Q$ degrades as OFF reversal fails beyond $\tau_c$)')
+    ax1.set_title('Figure 4: Control 3 — Reversal-Delay Timing Proxy\n'
+                  r'(reduced model: $\Delta Q$ degrades as reversibility proxy falls)')
     fig.tight_layout()
     fig.savefig(OUT / 'fig4_control3_reversal_delay.png', bbox_inches='tight')
     plt.close(fig)
@@ -311,7 +311,7 @@ def fig6_temperature_scaling(dq: DerivedQuantities):
 
 
 # ============================================================
-# Figure 7: Monte Carlo Validation
+# Figure 7: Monte Carlo Support
 # ============================================================
 def fig7_monte_carlo(dq: DerivedQuantities, N_shots: int):
     """Histogram of ΔQ from Monte Carlo, with analytic prediction overlay."""
@@ -349,7 +349,7 @@ def fig7_monte_carlo(dq: DerivedQuantities, N_shots: int):
         ax.set_title(rf'$\sigma_Q = {sigma_label}$ zJ  |  SNR = {mc["SNR_measured"]:.1f}')
         ax.legend(fontsize=8)
 
-    fig.suptitle(f'Figure 7: Monte Carlo Validation ({N_shots:,} ON/OFF pairs)',
+    fig.suptitle(f'Figure 7: Monte Carlo Support ({N_shots:,} ON/OFF pairs)',
                  fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(OUT / 'fig7_monte_carlo.png', bbox_inches='tight')
@@ -552,6 +552,15 @@ def write_audit_report(dq: DerivedQuantities, cp: ControlPredictions,
     L(f'- $I(X;Y)$ range: [{c2["MI"][0]:.4f}, {c2["MI"][-1]:.4f}] bits')
     L(f'- All operating points satisfy bound: **{c2["all_satisfied"]}**')
     L(f'- Minimum residual: {c2["min_residual_zJ"]:.2e} zJ')
+    L(f'- Interpretation: reduced-model support for pointwise bound consistency across the sweep; not a near-floor Landauer validation.')
+    L(f'')
+
+    c3 = cp.control3()
+    idx_100ns = int(np.argmin(np.abs(c3['tau_d'] - 100e-9)))
+    L(f'### Control 3: Reversal-Delay Timing Proxy')
+    L(f'- Heuristic proxy $\\tau_c = {c3["tau_c"]/1e-6:.2f}$ $\\mu$s')
+    L(f'- Recovery fidelity at 100 ns: {c3["fidelity"][idx_100ns]:.4f}')
+    L(f"- Reduced-model note: this is a timing proxy for reversibility loss, not a direct computation of the manuscript's calorimetric $t_Q$ marker.")
     L(f'')
 
     c4 = cp.control4()
@@ -563,7 +572,7 @@ def write_audit_report(dq: DerivedQuantities, cp: ControlPredictions,
     L(f'')
 
     # ── Monte Carlo ──
-    L(f'## 8. Monte Carlo Validation')
+    L(f'## 8. Monte Carlo Support')
     L(f'')
     L(f'| Metric | $\\sigma_Q = 0.32$ zJ | $\\sigma_Q = 0.60$ zJ |')
     L(f'|--------|---------------------|---------------------|')
@@ -581,9 +590,11 @@ def write_audit_report(dq: DerivedQuantities, cp: ControlPredictions,
     # ── Consistency report ──
     L(f'## 9. Consistency Report')
     L(f'')
+    L(f'Covered numerical checks and physical invariants only; a clean table here does not prove full manuscript parity.')
+    L(f'')
     n_ok = sum(1 for s, _, _ in report.checks if s == 'OK')
     n_fail = sum(1 for s, _, _ in report.checks if s != 'OK')
-    L(f'**{n_ok} passed, {n_fail} issues**')
+    L(f'**{n_ok} covered checks passed, {n_fail} flagged issues**')
     L(f'')
     L(f'| # | Status | Check |')
     L(f'|---|--------|-------|')
@@ -598,11 +609,11 @@ def write_audit_report(dq: DerivedQuantities, cp: ControlPredictions,
     descriptions = {
         'fig1_energy_scales.png': 'Energy scale hierarchy comparing Landauer floor, leakage, pointer energy, and detector noise at T = 10 mK.',
         'fig2_leakage_budget.png': 'OFF-branch leakage budget breakdown (pie chart) and comparison to the 15% requirement (bar chart).',
-        'fig3_control2_measurement_strength.png': 'Control 2: ΔQ and I(X;Y) vs pointer photon number n̄, showing the Landauer bound is satisfied at all measurement strengths.',
-        'fig4_control3_reversal_delay.png': 'Control 3: ΔQ and recovery fidelity vs reversal delay τ_d, showing the transition at τ_c.',
+        'fig3_control2_measurement_strength.png': 'Control 2: ΔQ and I(X;Y) vs pointer photon number n̄ in the reduced model, supporting pointwise bound consistency across the sweep.',
+        'fig4_control3_reversal_delay.png': 'Control 3: ΔQ and recovery fidelity vs reversal delay τ_d in a heuristic timing-proxy model; this is not a direct t_Q extraction.',
         'fig5_control4_prior_variation.png': 'Control 4: ΔQ vs preparation prior p(1) for symmetric and asymmetric readout models.',
         'fig6_temperature_scaling.png': 'Required shot count and integration time vs bath temperature.',
-        'fig7_monte_carlo.png': f'Monte Carlo validation ({mc_shots:,} shots) showing ΔQ histograms agree with analytic Gaussian predictions.',
+        'fig7_monte_carlo.png': f'Monte Carlo support ({mc_shots:,} shots) showing ΔQ histograms are consistent with the analytic Gaussian model.',
         'fig8_thermal_response.png': 'Calorimeter impulse response ΔT(t) for photon, Landauer, and leakage energy scales.',
         'fig9_information_theory.png': 'Information-theoretic quantities: binary entropy, readout error probability, and mutual information vs n̄.',
     }
@@ -681,9 +692,9 @@ def main():
     # Print consistency summary
     n_ok = sum(1 for s, _, _ in report.checks if s == 'OK')
     n_fail = sum(1 for s, _, _ in report.checks if s != 'OK')
-    print(f'\n  Consistency: {n_ok} passed, {n_fail} issues')
+    print(f'\n  Consistency: {n_ok} covered checks passed, {n_fail} flagged issues')
     if n_fail == 0:
-        print('  ALL CHECKS PASSED.')
+        print('  NO ISSUES IN COVERED CHECKS.')
     else:
         print('  ISSUES FOUND. See audit_report.md')
 

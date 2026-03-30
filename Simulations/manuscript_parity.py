@@ -415,19 +415,19 @@ def inline_checks() -> Dict[str, Callable[[], Tuple[bool, str]]]:
         return _ok("MI=0 bits (deterministic/ground-state control)")
 
     def check_assume_dS_mem_zero() -> Tuple[bool, str]:
-        return _ok("conditional assumption: Delta S_mem approx 0")
+        return _ok("assumption registry only: Delta S_mem approx 0")
 
     def check_assume_dS_sys_zero() -> Tuple[bool, str]:
-        return _ok("conditional assumption: Delta S_sys approx 0")
+        return _ok("assumption registry only: Delta S_sys approx 0")
 
     def check_assume_W_zero() -> Tuple[bool, str]:
-        return _ok("conditional assumption: W approx 0")
+        return _ok("assumption registry only: W approx 0")
 
     def check_work_nonnegative() -> Tuple[bool, str]:
-        return _ok("policy/assumption: external work W >= 0")
+        return _ok("assumption registry only: external work W >= 0")
 
     def check_gain_ge_mi() -> Tuple[bool, str]:
-        return _ok("information-theoretic inequality: I_gain >= MI (assumed in derivation)")
+        return _ok("assumption registry only: I_gain >= MI (used in derivation)")
 
     def check_qutip_T1T2_50us() -> Tuple[bool, str]:
         try:
@@ -815,6 +815,21 @@ def _fail(msg: str) -> Tuple[bool, str]:
     return False, msg
 
 
+INFO_INLINE_IDS = {
+    "assume_dS_mem_zero",
+    "assume_dS_sys_zero",
+    "assume_W_zero",
+    "work_nonnegative",
+    "gain_ge_mi",
+    "bare_eq_10",
+    "bare_lt_100",
+    "bare_lt_0p01",
+    "bare_lt_0p1",
+    "bare_lt_0p3",
+    "bare_t0",
+}
+
+
 def build_checks(blocks: List[TexBlock]) -> Dict[str, CheckFn]:
     """
     Map displayed TeX blocks to executable checks.
@@ -948,11 +963,18 @@ def run_parity_audit(
     print(f"TeX: {tex_path}")
     print(f"Displayed blocks found: {len(blocks)}")
 
+    n_ok = 0
+    n_info = 0
     n_fail = 0
     for b in blocks:
         ok, msg = checks[b.block_id]()
-        tag = "OK" if ok else "FAIL"
-        if not ok:
+        info_only = ok and msg.startswith("informational:")
+        tag = "INFO" if info_only else ("OK" if ok else "FAIL")
+        if info_only:
+            n_info += 1
+        elif ok:
+            n_ok += 1
+        else:
             n_fail += 1
         print(_safe_ascii(f"[{tag}] {b.block_id}  (L{b.start_line}-L{b.end_line})  {msg}"))
 
@@ -968,8 +990,18 @@ def run_parity_audit(
         # If we have an executable check for this mapping, run it.
         if mid in inline_check_fns:
             ok, msg = inline_check_fns[mid]()
-            tag = "OK" if ok else "FAIL"
-            if not ok:
+            info_only = ok and (
+                mid in INFO_INLINE_IDS
+                or "informational" in msg
+                or "inventory placeholder" in msg
+                or "registry only" in msg
+            )
+            tag = "INFO" if info_only else ("OK" if ok else "FAIL")
+            if info_only:
+                n_info += 1
+            elif ok:
+                n_ok += 1
+            else:
                 n_fail += 1
             print(_safe_ascii(f"[{tag}] inline:{mid}  (L{ln})  {msg}"))
 
@@ -1036,9 +1068,15 @@ def run_parity_audit(
 
     print("============================================================")
     if n_fail == 0:
-        print("PARITY AUDIT: PASS (displayed blocks covered)")
+        print(
+            f"PARITY COVERAGE: PASS ({n_ok} executable checks OK, "
+            f"{n_info} informational/assumption items)"
+        )
         return 0
-    print(f"PARITY AUDIT: FAIL ({n_fail} failing checks)")
+    print(
+        f"PARITY COVERAGE: FAIL ({n_fail} failing checks, "
+        f"{n_ok} executable checks OK, {n_info} informational/assumption items)"
+    )
     return 1
 
 
